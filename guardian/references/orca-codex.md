@@ -23,7 +23,7 @@ Classifique as evidências conforme o alcance da verificação.
 - **Experimental.** Observada em teste exploratório, com condições e limites registrados, ainda sem confirmação suficiente para uso como gate.
 - **Não suportada.** Fora das capacidades confirmadas para o destino e a versão. Indique a fonte desse limite. Uma capacidade ainda não verificada permanece desconhecida.
 
-O Worker Reviewer nativo somente leitura segue o gate da liberação estável. Exija evidência técnica de que a identidade e o ambiente do revisor impedem mutações locais e remotas no escopo relevante. Um sandbox local isolado, por si só, é evidência apenas sobre o isolamento local. Enquanto faltar prova suficiente no destino, aplique a transição do núcleo com worker implementador e Guardian revisor.
+O Worker Reviewer nativo somente leitura segue o gate da liberação estável. Na rota efetiva de revisão, comprove que o revisor consegue ler o diff e devolver um veredito auditável, vinculado ao despacho e ao HEAD. Comprove também o bloqueio técnico de escrita local e remota no escopo da revisão, com escalada de permissões desativada. Avalie os caminhos de escrita por shell, rede, conectores e navegador conforme as capacidades expostas nessa rota. Um sandbox local isolado, por si só, é evidência apenas sobre o isolamento local. Enquanto faltar prova suficiente no destino, aplique a transição do núcleo com worker implementador e Guardian revisor.
 
 ## Telemetria opcional
 

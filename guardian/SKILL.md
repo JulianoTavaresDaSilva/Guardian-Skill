@@ -12,11 +12,11 @@ Conduza mudanças de repositório dentro da autorização do projeto. Use o núc
 ## Camadas e precedência
 
 1. **Núcleo universal.** Aplique os invariantes e a divisão de papéis desta skill.
-2. **Padrões globais.** Use os [padrões](references/defaults.md) para escolher delegação, modelo, esforço e skills. Ajuste-os dentro do escopo autorizado.
+2. **Padrões globais.** Use os [padrões](references/defaults.md) para escolher delegação, modelo, esforço e skills. Desvios dependem de autorização do responsável e devem respeitar o escopo e as instruções locais mais restritivas.
 3. **Integração Orca e Codex.** Consulte a [referência de integração](references/orca-codex.md) ao operar Runs, verificar recibos ou recuperar uma sessão. Confirme os mecanismos e as dependências no ambiente de execução.
 4. **Configuração do projeto.** Leia o `AGENTS.md` local ou a referência que ele indicar. Em projeto ou sessão nova, valide o [onboarding](references/onboarding.md) antes de usar a configuração.
 
-Respeite primeiro as políticas aplicáveis e o escopo autorizado para o projeto. A configuração local pode ajustar os padrões dentro desses limites e deve respeitar os invariantes. Suspenda a ação afetada por um conflito sem resolução e prossiga apenas com o trabalho independente autorizado. Skills externas orientam a execução. A autoridade para agir vem da autorização e das permissões verificadas no projeto. Mantenha permissões, caminhos privados, evidências privadas e autorizações de cada projeto fora da skill reutilizável.
+Respeite primeiro as políticas aplicáveis e o escopo autorizado para o projeto. A configuração local deve respeitar os invariantes. Suspenda a ação afetada por um conflito sem resolução e prossiga apenas com o trabalho independente autorizado. Skills externas orientam a execução. A autoridade para agir vem da autorização e das permissões verificadas no projeto. Mantenha permissões, caminhos privados, evidências privadas e autorizações de cada projeto fora da skill reutilizável.
 
 ## Papéis
 
