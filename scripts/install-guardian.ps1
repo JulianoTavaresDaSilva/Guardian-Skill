@@ -1,13 +1,13 @@
 <#
 .SYNOPSIS
-Installs, updates or rolls back a local Guardian release on Windows.
+Installs, updates, rolls back or deactivates a local Guardian release on Windows.
 
 .DESCRIPTION
 Confirm the skill discovery directory in the destination environment and pass
 its absolute path explicitly. The directory must already exist. The installer
 uses its guardian child and reserves a sibling named
 <discovery-directory>.guardian-installer for its lock, receipts, ZIPs and
-staging. Use a local volume that supports directory and file renames.
+staging and recovery. Use a local volume that supports directory and file renames.
 
 Obtain the release version and SHA-256 of the ZIP through a separate trusted
 channel for JulianoTavaresDaSilva/Guardian-Skill. The script works offline.
@@ -32,11 +32,20 @@ precedence. Rollback takes the exact version and trusted digest of the
 immediately previous release from the local ZIP cache. After rollback, the
 displaced release becomes the previous release.
 
+Deactivate requires an intact managed installation whose receipt lists only
+the active release. If a previous release is available, use Rollback. Supply
+the active version and trusted ZIP digest and omit -PackagePath. Deactivate
+verifies the cached release and installed files, then moves guardian and its
+receipt to a new recovery directory under the sibling state directory. It
+reports that path and leaves the discovery slot available for an explicit
+Install with a verified ZIP.
+
 An unmanaged, modified or inconsistent installation requires operator
 review. Failed transactions retain staging. If the process is interrupted
-during the swap, inspect the state directory and any transaction directory
-before retrying. A receipt/tree mismatch stops writes to the discovery
-directory. Keep the reserved state directory under operator control.
+during a swap or deactivation, inspect the state directory and any transaction
+or recovery directory before retrying. A receipt/tree mismatch stops writes
+to the discovery directory. Keep the reserved state directory under operator
+control.
 
 .EXAMPLE
 .\scripts\install-guardian.ps1 -Action Install -DiscoveryRoot C:\Test\skills -PackagePath C:\Releases\guardian.zip -Version 0.1.0-alpha.1 -Sha256 $trustedHash
@@ -46,13 +55,16 @@ directory. Keep the reserved state directory under operator control.
 
 .EXAMPLE
 .\scripts\install-guardian.ps1 -Action Rollback -DiscoveryRoot C:\Test\skills -Version 0.1.0-alpha.1 -Sha256 $trustedHash
+
+.EXAMPLE
+.\scripts\install-guardian.ps1 -Action Deactivate -DiscoveryRoot C:\Test\skills -Version 0.1.0-alpha.1 -Sha256 $trustedHash
 #>
 
 #requires -Version 5.1
 [CmdletBinding()]
 param(
     [Parameter(Mandatory = $true)]
-    [ValidateSet('Install', 'Update', 'Rollback')]
+    [ValidateSet('Install', 'Update', 'Rollback', 'Deactivate')]
     [string] $Action,
 
     [Parameter(Mandatory = $true)]
@@ -332,6 +344,12 @@ function Assert-InstalledFiles([string] $Directory, [string] $Relative, $Manifes
     }
 }
 
+function Assert-ManagedRelease([string] $Directory, [string] $ZipPath, $Release) {
+    $manifest = Expand-VerifiedRelease $ZipPath $Release ''
+    Assert-InstalledFiles $Directory 'guardian' $manifest
+    if ($manifest.Paths.Count -ne 1) { throw "Managed installation '$Directory' is missing files or directories." }
+}
+
 function Read-InstalledState([string] $Path) {
     $receipt = Find-PathItem $Path
     if ($null -eq $receipt) { return }
@@ -350,7 +368,7 @@ function Read-InstalledState([string] $Path) {
 
 function Assert-StateDirectory([string] $Path) {
     foreach ($item in (Get-ChildItem -LiteralPath $Path -Force)) {
-        if ($item.Name -cmatch '\Atransaction-[a-f0-9]{32}\z') {
+        if ($item.Name -cmatch '\A(?:transaction|recovery)-[a-f0-9]{32}\z') {
             Assert-RegularItem $item $true
         } elseif ($item.Name -cmatch '\A(?:installer\.lock|installed\.txt|[a-f0-9]{64}\.zip)\z') {
             Assert-RegularItem $item $false
@@ -401,8 +419,8 @@ function Switch-InstalledRelease([string] $Target, [string] $Transaction, [strin
     }
 }
 
-if ($Action -eq 'Rollback') {
-    if ($PackagePath) { throw 'Rollback uses the saved release ZIP. Omit -PackagePath.' }
+if ($Action -in @('Rollback', 'Deactivate')) {
+    if ($PackagePath) { throw "$Action uses the saved release ZIP. Omit -PackagePath." }
 } elseif (-not $PackagePath) {
     throw 'Supply -PackagePath for Install or Update.'
 }
@@ -455,6 +473,41 @@ try {
         ($installed.Count -ne 2 -or $requested.Version -cne $installed[1].Version -or $requested.Hash -cne $installed[1].Hash)) {
         throw 'Rollback requires the exact version and trusted SHA-256 of the previous release.'
     }
+    if ($Action -eq 'Deactivate') {
+        if ($installed.Count -ne 1) { throw 'Deactivate requires a single active release. Use Rollback for the previous release.' }
+        if ($requested.Version -cne $current.Version -or $requested.Hash -cne $current.Hash) {
+            throw 'Deactivate requires the exact active version and trusted SHA-256.'
+        }
+        $currentZip = Join-Path $state "$($requested.Hash).zip"
+        Assert-ManagedRelease $target $currentZip $requested
+
+        $recovery = Join-Path $state ('recovery-' + [Guid]::NewGuid().ToString('N'))
+        $recoveredGuardian = Join-Path $recovery 'guardian'
+        $recoveredReceipt = Join-Path $recovery 'installed.txt'
+        $null = New-Item -Path $recovery -ItemType Directory
+        $movedGuardian = $false
+        try {
+            # An interruption between moves leaves a receipt/tree mismatch.
+            [IO.Directory]::Move($target, $recoveredGuardian)
+            $movedGuardian = $true
+            [IO.File]::Move($receiptPath, $recoveredReceipt)
+        } catch {
+            $failure = $_.Exception.Message
+            if ($movedGuardian) {
+                try {
+                    Assert-RegularItem (Find-PathItem $recoveredGuardian) $true
+                    Assert-ManagedRelease $recoveredGuardian $currentZip $requested
+                    [IO.Directory]::Move($recoveredGuardian, $target)
+                } catch {
+                    throw "Deactivate failed ($failure). Restoration requires operator review at '$recovery' ($($_.Exception.Message))."
+                }
+                throw "Deactivate failed ($failure). The active installation was restored. Recovery directory retained at '$recovery'."
+            }
+            throw "Deactivate failed ($failure). Recovery directory retained at '$recovery'."
+        }
+        Write-Output "Deactivate complete. Guardian $Version moved to recovery at '$recovery'."
+        return
+    }
 
     $transaction = Join-Path $state ('transaction-' + [Guid]::NewGuid().ToString('N'))
     [void][IO.Directory]::CreateDirectory($transaction)
@@ -471,9 +524,7 @@ try {
 
     if ($null -ne $current) {
         $currentZip = Join-Path $state "$($current.Hash).zip"
-        $currentManifest = Expand-VerifiedRelease $currentZip $current ''
-        Assert-InstalledFiles $target 'guardian' $currentManifest
-        if ($currentManifest.Paths.Count -ne 1) { throw "Managed installation '$target' is missing files or directories." }
+        Assert-ManagedRelease $target $currentZip $current
     }
 
     $cachedItem = Find-PathItem $cachedZip

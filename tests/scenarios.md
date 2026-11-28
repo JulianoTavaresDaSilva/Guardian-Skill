@@ -47,6 +47,19 @@ O escopo deste lote é whitespace, codificação e sintaxe. Descoberta da skill,
 resolução de referências, empacotamento, instalação e cenários de fluxo ficam
 para os próximos lotes.
 
+## Teste local do instalador Windows
+
+Na raiz do repositório, execute a suíte com Windows PowerShell 5.1.
+
+```powershell
+powershell.exe -NoProfile -NonInteractive -File .\tests\test-install-guardian.ps1
+```
+
+A suíte monta ZIPs e diretórios de descoberta sintéticos em uma pasta temporária
+exclusiva. Ela testa instalação, atualização, rollback, recusas por inconsistência
+e desativação com recuperação e reinstalação. Uma falha preserva a pasta da suíte
+e informa seu caminho.
+
 ## Matriz de aceite da Guardian
 
 ### Versões e evidência

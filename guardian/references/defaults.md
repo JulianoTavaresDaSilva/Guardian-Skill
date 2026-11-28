@@ -4,8 +4,14 @@ Adote estes padrões enquanto a política, a autorização e a configuração do
 
 ## Delegação e comunicação
 
-- Delegue sob demanda e mantenha até três workers ativos ao mesmo tempo, incluindo revisores. Cada worker responde diretamente ao Guardian, sem subdelegação.
-- Use a comunicação direta do ambiente de execução. Enderece dúvidas, decisões e resultados ao responsável pelo despacho. Comunique bloqueios com a evidência e a decisão necessária.
+- Delegue quando o benefício justificar a coordenação e o paralelismo ajudar tarefas independentes. Cumpra a separação de papéis exigida e mantenha até três workers ativos ao mesmo tempo, incluindo revisores. Cada worker responde diretamente ao Guardian, sem subdelegação.
+- Use a comunicação direta do ambiente de execução. Enderece dúvidas, decisões e resultados ao responsável pelo despacho. Mantenha os despachos breves, com objetivo, escopo, restrições e evidência esperada. Nos relatórios, informe resultado, evidência e pendências. Comunique bloqueios com a evidência e a decisão necessária.
+
+## Leitura e validação
+
+- Comece pelos arquivos, referências e trechos ligados à decisão. Amplie a leitura quando faltar contexto ou houver divergência.
+- Reuse evidência que ainda corresponda ao escopo, ao HEAD, à base e ao ambiente aplicáveis. Revalide quando uma mudança relevante, uma lacuna ou uma exigência do gate pedir evidência atual. Cumpra todos os gates e evite repetir checagens já comprovadas.
+- Limite a saída aos campos e trechos que sustentam a decisão ou o diagnóstico. Evite JSON bruto volumoso, imagens codificadas e logs que não mudam a decisão. Indique onde consultar o diagnóstico completo quando necessário.
 
 ## Modelo e esforço
 

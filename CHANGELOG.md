@@ -1,5 +1,14 @@
 # Changelog
 
+## 0.1.0-alpha.2
+
+Versão preliminar.
+
+- Padrões para reaproveitar evidência vigente, direcionar leituras, reduzir a saída de ferramentas e delegar quando o benefício justificar a coordenação, com os gates de revisão e integração preservados.
+- Desativação de uma instalação gerenciada intacta com um único registro de versão. A operação verifica o cache, o recibo e a árvore e preserva a skill e o recibo para recuperação fora da descoberta. A reinstalação usa um ZIP confiável.
+- Exemplo de ZIP local vinculado ao SHA revisado da versão e comando para executar o teste automatizado do instalador no Windows PowerShell 5.1. A confirmação de descoberta, versão e desativação em sessões efetivas continua pendente.
+- **Gate da estável.** Comprovar no Worker Reviewer nativo o bloqueio técnico de escrita local e remota nos caminhos expostos pela rota de revisão, com escalada desativada. Demonstrar leitura do diff e retorno de veredito auditável vinculado ao despacho e ao HEAD revisado.
+
 ## 0.1.0-alpha.1
 
 Código preliminar ainda em desenvolvimento. A alpha foi integrada à `main` no GitHub, sem publicação de release nem alterações de perfis. A adoção em projetos consumidores segue em aberto.
