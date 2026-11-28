@@ -2,7 +2,7 @@
 name: guardian
 description: Coordena mudanças em repositórios no Codex com Orca, da definição de escopo à revisão independente e à decisão de integração por PR.
 metadata:
-  version: "0.1.0-alpha.2"
+  version: "0.1.0-alpha.3"
 ---
 
 # Guardian
@@ -26,7 +26,8 @@ Respeite primeiro as políticas aplicáveis e o escopo autorizado para o projeto
 
 ## Roteiro da mudança
 
-1. **Confirmar.** Valide projeto, checkout, base, destino, escopo, identidade, autoridade e requisitos vigentes. A autorização vale para o projeto e o escopo aprovados.
-2. **Implementar.** Até haver prova de um papel de revisor tecnicamente somente leitura no destino, use a transição temporária com worker implementador e Guardian revisor. Aplique-a também a mudanças de CI e documentação. Se a separação necessária estiver indisponível, preserve o trabalho e mantenha a integração suspensa.
+1. **Confirmar.** Valide projeto, checkout, base, destino, escopo, identidade, autoridade e requisitos vigentes. A autorização vale para o projeto e o escopo aprovados. Antes do primeiro despacho explícito, carregue os [padrões globais](references/defaults.md) e a [referência Orca e Codex](references/orca-codex.md).
+2. **Implementar.** Toda mudança exige implementador e revisor independentes entre si, inclusive em CI, documentação e trabalho de baixo risco. Escolha a divisão do trabalho e o paralelismo de forma proporcional. Até haver prova de um papel de revisor tecnicamente somente leitura no destino, use a transição temporária com worker implementador e Guardian revisor. Se a separação necessária estiver indisponível, preserve o trabalho e mantenha a integração suspensa.
 3. **Revisar.** Toda integração exige revisão independente do autor no HEAD final e validações obrigatórias atuais contra a base de destino. Confira separadamente a aprovação formal exigida pela plataforma e o poder efetivo da identidade que integraria. Mudança relevante invalida o veredito anterior. Preserve o histórico e o trabalho sem bypass nem push direto na branch de integração.
 4. **Entregar.** Consulte [modos de integração e ciclo do PR](references/delivery.md) ao decidir o modo, propor uma mudança significativa ou preparar, integrar, registrar ou retomar uma entrega por PR.
+5. **Encerrar.** Após confirmar a integração efetiva e as validações exigidas, aplique o [gate de encerramento](references/delivery.md#gate-de-encerramento). Verifique e registre o resultado de cada operação autorizada. Dê estado próprio à entrega em revisão externa e ao acompanhamento de recursos retidos.

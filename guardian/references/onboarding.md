@@ -13,6 +13,7 @@ Valide o contexto antes do primeiro despacho e sempre que a sessão ou a configu
 1. Identifique as contas e credenciais efetivas, os papéis e os limites de cada identidade. Verifique separadamente quem pode criar ou atualizar PR, emitir aprovação contabilizável e efetivamente integrar no destino.
 2. Consulte as regras aplicáveis do repositório e da organização, inclusive proteções de branch e regras que se sobrepõem. Confira `CODEOWNERS` e suas aprovações exigidas, checks obrigatórios, estratégias permitidas de merge e eventual fila de integração. Vincule as evidências à branch, identidade e ação analisadas.
 3. Em caso de resposta `403`, `404` ou parcial, apure com evidência se houve limitação de visibilidade, credencial insuficiente, alvo incorreto ou ausência confirmada. Trate a causa indeterminada como desconhecida. Se a integração depender de permissões ou regras ainda não confirmadas, use revisão sem merge.
+4. Para o [encerramento](delivery.md#gate-de-encerramento), verifique separadamente da autorização de merge a autorização e a capacidade efetiva de arquivar a sessão, remover a worktree, apagar a branch local e apagar a branch remota. Confirme a custódia dos recursos e as regras vigentes de retenção e proteção.
 
 ## Registrar no projeto
 
