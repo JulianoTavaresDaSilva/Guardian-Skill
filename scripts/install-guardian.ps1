@@ -25,11 +25,12 @@ two-space-indented version. Name must be guardian and version must exactly
 match the manifest and the requested release.
 
 Install requires an empty guardian slot. Update requires a verified managed
-installation and a version of higher SemVer precedence in the same major
-series, or in the same 0.x minor series before 1.0. Equal precedence and
-incompatible versions are refused. Rollback takes the exact version and
-trusted digest of the immediately previous release from the local ZIP cache.
-After rollback, the displaced release becomes the previous release.
+installation and an explicit version of strictly higher SemVer precedence.
+Changes across major and minor series are allowed for packages that meet
+the release format described above. Build metadata does not affect
+precedence. Rollback takes the exact version and trusted digest of the
+immediately previous release from the local ZIP cache. After rollback, the
+displaced release becomes the previous release.
 
 An unmanaged, modified or inconsistent installation requires operator
 review. Failed transactions retain staging. If the process is interrupted
@@ -41,7 +42,7 @@ directory. Keep the reserved state directory under operator control.
 .\scripts\install-guardian.ps1 -Action Install -DiscoveryRoot C:\Test\skills -PackagePath C:\Releases\guardian.zip -Version 0.1.0-alpha.1 -Sha256 $trustedHash
 
 .EXAMPLE
-.\scripts\install-guardian.ps1 -Action Update -DiscoveryRoot C:\Test\skills -PackagePath C:\Releases\guardian-next.zip -Version 0.1.0 -Sha256 $trustedNewHash
+.\scripts\install-guardian.ps1 -Action Update -DiscoveryRoot C:\Test\skills -PackagePath C:\Releases\guardian-next.zip -Version 1.0.0 -Sha256 $trustedNewHash
 
 .EXAMPLE
 .\scripts\install-guardian.ps1 -Action Rollback -DiscoveryRoot C:\Test\skills -Version 0.1.0-alpha.1 -Sha256 $trustedHash
@@ -447,15 +448,8 @@ try {
         throw "Guardian $($current.Version) is already managed at '$target'. Use Update for a newer compatible release."
     }
     if ($Action -ne 'Install' -and $null -eq $current) { throw "No managed Guardian installation at '$target'." }
-    if ($Action -eq 'Update') {
-        if ((Compare-ReleaseVersion $requested.Parsed $current.Parsed) -le 0) {
-            throw "Update requires higher SemVer precedence than $($current.Version)."
-        }
-        $major = $current.Parsed.Groups[1].Value
-        if ($requested.Parsed.Groups[1].Value -ne $major -or
-            ($major -eq '0' -and $requested.Parsed.Groups[2].Value -ne $current.Parsed.Groups[2].Value)) {
-            throw "Incompatible update from $($current.Version) to $Version."
-        }
+    if ($Action -eq 'Update' -and (Compare-ReleaseVersion $requested.Parsed $current.Parsed) -le 0) {
+        throw "Update requires higher SemVer precedence than $($current.Version)."
     }
     if ($Action -eq 'Rollback' -and
         ($installed.Count -ne 2 -or $requested.Version -cne $installed[1].Version -or $requested.Hash -cne $installed[1].Hash)) {
