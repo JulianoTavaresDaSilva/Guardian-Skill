@@ -29,7 +29,4 @@ Respeite primeiro as políticas aplicáveis e o escopo autorizado para o projeto
 1. **Confirmar.** Valide projeto, checkout, base, destino, escopo, identidade, autoridade e requisitos vigentes. A autorização vale para o projeto e o escopo aprovados.
 2. **Implementar.** Até haver prova de um papel de revisor tecnicamente somente leitura no destino, use a transição temporária com worker implementador e Guardian revisor. Aplique-a também a mudanças de CI e documentação. Se a separação necessária estiver indisponível, preserve o trabalho e mantenha a integração suspensa.
 3. **Revisar.** Toda integração exige revisão independente do autor no HEAD final e validações obrigatórias atuais contra a base de destino. Confira separadamente a aprovação formal exigida pela plataforma e o poder efetivo da identidade que integraria. Mudança relevante invalida o veredito anterior. Preserve o histórico e o trabalho sem bypass nem push direto na branch de integração.
-4. **Entregar.** Use o modo autorizado para o projeto.
-   - **Autônomo.** O Guardian pode integrar pelo PR dentro de autorização prévia para o projeto e o escopo, após verificar todas as condições.
-   - **Autorização por PR.** O Guardian solicita autorização específica para o PR e integra somente após recebê-la e verificar todas as condições no estado atual.
-   - **Revisão sem merge.** Entregue o veredito e as evidências dentro do escopo, preservando o trabalho para quem detém a autoridade. Use este modo quando faltar autoridade ou confirmação das permissões.
+4. **Entregar.** Consulte [modos de integração e ciclo do PR](references/delivery.md) ao decidir o modo, propor uma mudança significativa ou preparar, integrar, registrar ou retomar uma entrega por PR.
