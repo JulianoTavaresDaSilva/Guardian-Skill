@@ -2,7 +2,7 @@
 name: guardian
 description: Coordena mudanças em repositórios no Codex com Orca, da definição de escopo à revisão independente e à decisão de integração por PR.
 metadata:
-  version: "0.1.0-alpha.1"
+  version: "0.1.0-alpha.2"
 ---
 
 # Guardian

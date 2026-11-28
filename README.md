@@ -9,7 +9,7 @@ Descubra e invoque `$guardian` em uma sessão Codex do projeto. O catálogo exp�
 | Camada | Quando consultar |
 | --- | --- |
 | [Núcleo universal](guardian/SKILL.md) | Em todo uso, para aplicar os invariantes e os papéis. |
-| [Padrões globais](guardian/references/defaults.md) | Ao escolher delegação, modelo, esforço e skills. |
+| [Padrões globais](guardian/references/defaults.md) | Ao escolher delegação, modelo, esforço e skills e ao planejar leituras e validações. |
 | [Integração Orca e Codex](guardian/references/orca-codex.md) | Ao operar Runs, conferir recibos ou recuperar uma sessão. |
 | Configuração do projeto | Leia o `AGENTS.md` local ou a referência indicada por ele. Valide o [onboarding](guardian/references/onboarding.md) ao iniciar em um projeto ou sessão nova e quando a configuração mudar. |
 
@@ -54,24 +54,36 @@ Para rollback, informe a versão exata e o checksum confiável da versão imedia
     -Sha256 $trustedPreviousSha256
 ```
 
+Para desativar, use a versão instalada e seu SHA-256 confiável. A operação requer uma instalação gerenciada intacta com um único registro de versão no recibo, sem versão anterior para rollback. O instalador verifica o ZIP em cache, o recibo e a árvore instalada. Em seguida, move a skill e o recibo para recuperação no diretório de estado irmão já existente, fora da descoberta. Após desativar, é possível reinstalar pelo procedimento de instalação com um ZIP confiável.
+
+```powershell
+& $installer -Action Deactivate -DiscoveryRoot $discoveryRoot -Version $version `
+    -Sha256 $trustedSha256
+```
+
 O instalador gerencia `<DiscoveryRoot>\guardian` e reserva o diretório irmão `<DiscoveryRoot>.guardian-installer` para o lock, o recibo `installed.txt`, os ZIPs nomeados por SHA-256 e as pastas `transaction-*`. Preserve esse estado para rollback e diagnóstico. Mantenha perfis, outras skills, projetos e registros de Runs no contexto que já os administra. Use os mecanismos do Run para preservar IDs, custódia e evidência ao trocar de sessão.
 
 Se houver falha ou interrupção, registre a mensagem e preserve a árvore ativa, o recibo, os ZIPs e a pasta de transação indicada. Inspecione o lock e confirme se há outra operação em andamento. Confira se o recibo, o cache e os arquivos ativos correspondem. Colisão com cópia não gerenciada, arquivos modificados, entradas estranhas no estado reservado ou divergência entre recibo e árvore exigem revisão do operador antes de nova tentativa. Uma mensagem de commit concluído com aviso de limpeza indica que a troca foi concluída. Inspecione o staging remanescente antes de intervir.
+
+Após uma interrupção abrupta na desativação, confira o destino e a área de recuperação antes de retomar. Preserve os diagnósticos no ambiente autorizado e omita caminhos privados e dados sensíveis ao compartilhar evidências.
 
 ### Confirmar descoberta e versão
 
 Após cada instalação, atualização ou rollback, abra novas sessões no ambiente efetivo de Guardian e dos workers que usarão a skill. Confira o nome e a origem no catálogo, invoque `$guardian` e verifique qual `SKILL.md` a sessão leu. Confirme que o caminho se resolve à cópia esperada, que `metadata.version` coincide com o recibo e que as referências relevantes estão acessíveis. Se houver outra cópia com o mesmo nome, confirme a origem selecionada antes de depender da skill. Registre versão, origem, digest e evidência por ambiente e valide o onboarding em cada projeto.
 
+Após desativar, abra novas sessões nesses mesmos ambientes e confirme que a cópia gerenciada saiu do catálogo. Se o nome ainda aparecer, confira de qual caminho vem a outra cópia.
+
 ## ZIP local de teste
 
-Execute a partir da raiz do clone autorizado, em Windows PowerShell 5.1 com Git no `PATH`. A versão `0.1.0-alpha.1` usa os arquivos rastreados em `guardian/` do commit identificado abaixo. `git archive` lê o commit e preserva os bytes dos arquivos, inclusive as quebras de linha. O ZIP contém apenas `guardian/` e `manifest.txt` na raiz. Mantenha README, changelog, instalador, diagnósticos, anexos, textos de skills externas, credenciais, registros e permissões de projetos fora do pacote.
+Execute a partir da raiz do clone autorizado, em Windows PowerShell 5.1 com Git no `PATH`. Para empacotar `0.1.0-alpha.2`, confirme que o HEAD corresponde ao commit revisado da versão e fixe em `$commit` o SHA completo desse commit. O exemplo captura o SHA do HEAD já verificado. `git archive` lê o commit e preserva os bytes dos arquivos, inclusive as quebras de linha. O ZIP contém apenas `guardian/` e `manifest.txt` na raiz. Mantenha README, changelog, instalador, diagnósticos, anexos, textos de skills externas, credenciais, registros e permissões de projetos fora do pacote.
 
 O formato usa arquivos de texto em UTF-8 sem BOM. A primeira linha do manifesto é `version <SemVer>`. Cada linha seguinte contém o SHA-256 do arquivo, dois espaços e o caminho `guardian/...` com barras normais. Os componentes começam com letra ASCII, dígito ou sublinhado e admitem também ponto e hífen nas demais posições, respeitando nomes válidos no Windows. As entradas de diretório opcionais correspondem aos pais dos arquivos listados. O frontmatter de `guardian/SKILL.md` contém `name: guardian`, uma descrição escalar de uma linha e `metadata` com `version` indentado por dois espaços, igual à versão solicitada e à do manifesto.
 
 ```powershell
 $ErrorActionPreference = 'Stop'
-$commit = 'dde95a2a6b3650fc95c3ad9d0a1f3c34fb461479'
-$version = '0.1.0-alpha.1'
+$commit = git rev-parse --verify 'HEAD^{commit}'
+if ($LASTEXITCODE -ne 0) { throw 'Could not resolve the reviewed HEAD.' }
+$version = '0.1.0-alpha.2'
 $scratch = Join-Path ([IO.Path]::GetTempPath()) ('guardian-test-' + [guid]::NewGuid().ToString('N'))
 $null = New-Item -ItemType Directory -Path $scratch
 $packagePath = Join-Path $scratch 'guardian.zip'
@@ -132,4 +144,10 @@ Get-Content -LiteralPath "$testRoot.guardian-installer\installed.txt"
 
 Consulte os [cenários de aceite](tests/scenarios.md) e o [validador local](tests/validate-repository.ps1). Acompanhe evidências e gates no [changelog](CHANGELOG.md).
 
-Para adotar a Guardian, autorize um piloto e use um PR separado em cada projeto consumidor. Registre a versão e o digest no piloto, confirme descoberta e política local nas sessões de Guardian e workers e execute as validações obrigatórias do projeto. Mantenha disponível a versão anterior gerenciada, quando houver, com seu digest confiável para rollback. Na primeira instalação, combine a recuperação do ambiente de piloto com seu administrador, pois o cache ainda não oferece uma versão anterior. Se precisar restaurar a versão anterior, repita a confirmação em novas sessões e rode as validações do projeto antes de retomar. A NextMotive fica fora deste piloto.
+Execute o teste automatizado do instalador a partir da raiz do repositório com Windows PowerShell 5.1.
+
+```powershell
+powershell.exe -NoProfile -NonInteractive -File .\tests\test-install-guardian.ps1
+```
+
+Para adotar a Guardian, autorize um piloto e use um PR separado em cada projeto consumidor. Registre a versão e o digest no piloto, confirme descoberta e política local nas sessões de Guardian e workers e execute as validações obrigatórias do projeto. Mantenha disponível a versão anterior gerenciada, quando houver, com seu digest confiável para rollback. Na primeira instalação, combine com o administrador do piloto como desativar e, se necessário, reinstalar a skill. Após a recuperação, repita a confirmação em novas sessões e rode as validações do projeto antes de retomar. A NextMotive fica fora deste piloto.
