@@ -106,13 +106,83 @@ function Assert-CachedRelease($Discovery, $Release) {
 
 function Assert-ActiveRelease($Discovery, $Release, $Previous = $null) {
     Assert-Tree $Discovery.Root $Release
-    $receiptText = "$($Release.Version) $($Release.Hash.ToLowerInvariant())`r`n"
     if ($Previous) {
-        $receiptText += "$($Previous.Version) $($Previous.Hash.ToLowerInvariant())`r`n"
         Assert-CachedRelease $Discovery $Previous
     }
-    Assert-Hash (Get-TextHash $receiptText) $Discovery.Receipt
+    Assert-Hash (Get-TextHash (Get-ReceiptText $Release $Previous)) $Discovery.Receipt
     Assert-CachedRelease $Discovery $Release
+}
+
+function Get-ReceiptText($Release, $Previous = $null) {
+    $receiptText = "$($Release.Version) $($Release.Hash.ToLowerInvariant())`r`n"
+    if ($Previous) { $receiptText += "$($Previous.Version) $($Previous.Hash.ToLowerInvariant())`r`n" }
+    return $receiptText
+}
+
+function New-InterruptedSwap([string] $Name, $Next, $Prior, [string] $Phase, [switch] $Legacy) {
+    $discovery = New-Discovery $Name
+    if ($Prior) { $null = Invoke-InstallAction Install $discovery $Prior }
+    $transactionName = 'transaction-' + [Guid]::NewGuid().ToString('N')
+    $transaction = Join-Path $discovery.State $transactionName
+    $null = [IO.Directory]::CreateDirectory($transaction)
+    $nextZip = Join-Path $discovery.State ($Next.Hash.ToLowerInvariant() + '.zip')
+    [IO.File]::Copy($Next.Path, $nextZip)
+    Copy-Item -LiteralPath $seeds[$Next.Version].Target -Destination $transaction -Recurse
+    $stagedTree = Join-Path $transaction 'guardian'
+    $displacedTree = Join-Path $transaction 'displaced'
+    $stagedReceipt = Join-Path $transaction 'installed.txt'
+    $savedReceipt = Join-Path $transaction 'previous-receipt.txt'
+    $receiptText = Get-ReceiptText $Next $Prior
+    [IO.File]::WriteAllText($stagedReceipt, $receiptText, $utf8)
+    $priorHash = if ($Prior) { (Get-FileHash -LiteralPath $discovery.Receipt).Hash.ToLowerInvariant() } else { '-' }
+    if (-not $Legacy) {
+        $nextHash = (Get-TextHash $receiptText).ToLowerInvariant()
+        [IO.File]::WriteAllText((Join-Path $transaction 'pending.txt'), "guardian-swap-v1 $nextHash $priorHash`r`n", $utf8)
+    }
+    if ($Prior -and $Phase -ne 'staged') { [IO.Directory]::Move($discovery.Target, $displacedTree) }
+    if ($Prior -and $Phase -in @('receipt-removed', 'published', 'activated', 'legacy-unreceipted')) {
+        [IO.File]::Move($discovery.Receipt, $savedReceipt)
+    }
+    if ($Phase -in @('published', 'activated')) { [IO.File]::Move($stagedReceipt, $discovery.Receipt) }
+    if ($Phase -in @('activated', 'legacy-exposed', 'legacy-unreceipted')) {
+        [IO.Directory]::Move($stagedTree, $discovery.Target)
+    }
+    $arguments = New-InstallArguments Recover $discovery $Next
+    $arguments.TransactionId = $transactionName
+    return [pscustomobject]@{
+        Discovery = $discovery; Path = $transaction; Recover = $arguments
+        PriorHash = $priorHash.ToUpperInvariant(); StagedReceipt = $stagedReceipt; SavedReceipt = $savedReceipt
+        Displaced = $displacedTree; StagedTree = $stagedTree
+    }
+}
+
+function Assert-RecoverableSwap($Swap, $Next, $Prior, [string] $ExpectedPhase) {
+    $blocked = Assert-Refused (New-InstallArguments Install $Swap.Discovery $Next) 'Pending transactions'
+    Assert-Equal $true $blocked.Contains($Swap.Recover.TransactionId) 'Pending transaction diagnostic'
+    $hadTarget = Test-Path -LiteralPath $Swap.Discovery.Target
+    $hadStagedReceipt = Test-Path -LiteralPath $Swap.StagedReceipt
+    $Swap.Recover.Inspect = $true
+    $arguments = $Swap.Recover
+    $inspection = & $installer @arguments
+    Assert-Equal $true $inspection.Contains($ExpectedPhase) 'Inspected recovery phase'
+    Assert-Equal $hadTarget (Test-Path -LiteralPath $Swap.Discovery.Target) 'Inspection leaves discovery slot untouched'
+    Assert-Equal $hadStagedReceipt (Test-Path -LiteralPath $Swap.StagedReceipt) 'Inspection leaves staged receipt untouched'
+    $Swap.Recover.Remove('Inspect')
+    $result = & $installer @arguments
+    Assert-Equal $true $result.Contains('Recover complete.') 'Recovered transaction'
+    Assert-ActiveRelease $Swap.Discovery $Next $Prior
+    Assert-Absent $Swap.StagedTree
+    Assert-Absent $Swap.StagedReceipt
+    Assert-Absent (Join-Path $Swap.Path 'pending.txt')
+    if ($Prior) {
+        Assert-Hash $Swap.PriorHash $Swap.SavedReceipt
+        foreach ($name in $Prior.Files.Keys) {
+            $file = Join-Path $Swap.Displaced ($name.Substring('guardian/'.Length).Replace('/', '\'))
+            Assert-Hash $Prior.Files[$name] $file
+        }
+    }
+    Assert-Equal $result (& $installer @arguments) 'Repeated recovery result'
+    Assert-ActiveRelease $Swap.Discovery $Next $Prior
 }
 
 $temp = [IO.DirectoryInfo]::new([IO.Path]::GetTempPath()).FullName.TrimEnd('\')
@@ -129,11 +199,35 @@ try {
     Assert-ActiveRelease $upgraded $first
     $null = Invoke-InstallAction Update $upgraded $second
     Assert-ActiveRelease $upgraded $second $first
-    $null = Assert-Refused (New-InstallArguments Deactivate $upgraded $second) 'Use Rollback for the previous release.'
-    Assert-ActiveRelease $upgraded $second $first
-    $null = Invoke-InstallAction Rollback $upgraded $first
+
+    $previousZip = Join-Path $upgraded.State ($first.Hash.ToLowerInvariant() + '.zip')
+    [IO.File]::Delete($previousZip)
+    $rollback = New-InstallArguments Rollback $upgraded $first
+    $missingPrevious = Assert-Refused $rollback "Previous release ZIP is missing from '$previousZip'."
+    Assert-Equal $true $missingPrevious.Contains('-PackagePath') 'Rollback missing ZIP diagnostic'
+    $rollback.PackagePath = $second.Path
+    $null = Assert-Refused $rollback 'ZIP SHA-256 mismatch'
+    Assert-Absent $previousZip
+    Assert-Tree $upgraded.Root $second
+    Assert-Hash (Get-TextHash (Get-ReceiptText $second $first)) $upgraded.Receipt
+    Assert-CachedRelease $upgraded $second
+    $rollback.PackagePath = $first.Path
+    $null = & $installer @rollback
     Assert-ActiveRelease $upgraded $first $second
-    Write-Output 'PASS Install, Update, Rollback and Deactivate refusal with a previous release'
+    $null = Invoke-InstallAction Rollback $upgraded $second
+    Assert-ActiveRelease $upgraded $second $first
+
+    [IO.File]::Delete($previousZip)
+    $null = Invoke-InstallAction Deactivate $upgraded $second
+    $archived = @(Get-ChildItem -LiteralPath $upgraded.State -Directory -Filter 'recovery-*')
+    Assert-Equal 1 $archived.Count 'Deactivation after rollback'
+    Assert-Tree $archived[0].FullName $second
+    Assert-Hash (Get-TextHash (Get-ReceiptText $second $first)) (Join-Path $archived[0].FullName 'installed.txt')
+    Assert-Absent $upgraded.Target
+    Assert-Absent $upgraded.Receipt
+    Assert-Absent $previousZip
+    Assert-CachedRelease $upgraded $second
+    Write-Output 'PASS Rollback with missing, wrong and restored cache ZIP and Deactivate with rollback history'
 
     $invalid = New-Discovery 'invalid'
     $badHash = New-InstallArguments Install $invalid $first
@@ -204,7 +298,7 @@ try {
     # Simulate an interruption between the two renames.
     $strandedTree = Join-Path $interrupted[0].FullName 'guardian'
     [IO.Directory]::Move($active.Target, $strandedTree)
-    $null = Assert-Refused (New-InstallArguments Install $active $first) 'Unknown or inconsistent installation'
+    $null = Assert-Refused (New-InstallArguments Install $active $first) 'Preserve the incomplete deactivation'
     $null = Assert-Refused $deactivate 'Unknown or inconsistent installation'
     Assert-Absent $active.Target
     Assert-Tree $interrupted[0].FullName $first
@@ -238,6 +332,134 @@ try {
     Assert-Hash (Get-TextHash 'Other skill') $otherSkill
     Assert-Hash (Get-TextHash 'Fixture configuration') $configuration
     Write-Output 'PASS Deactivate retains active bytes outside discovery and permits verified reinstallation'
+
+    # Hold the real receipt open while the update retires the prior tree and attempts to save the receipt.
+    $receiptLock = [IO.File]::Open($active.Receipt, 'Open', 'Read', 'Read')
+    try {
+        $null = Assert-Refused (New-InstallArguments Update $active $second) 'The previous discovery state was restored.'
+    } finally { $receiptLock.Dispose() }
+    Assert-ActiveRelease $active $first
+    $restoredAttempts = @(Get-ChildItem -LiteralPath $active.State -Directory -Filter 'transaction-*' |
+        Where-Object { Test-Path -LiteralPath (Join-Path $_.FullName 'restored.txt') })
+    Assert-Equal 1 $restoredAttempts.Count 'Retained failed update'
+    Assert-Tree $restoredAttempts[0].FullName $second
+    Assert-Absent (Join-Path $restoredAttempts[0].FullName 'displaced')
+    $null = Invoke-InstallAction Update $active $second
+    $deactivation = Invoke-InstallAction Deactivate $active $second
+    $archivedUpdate = Get-ChildItem -LiteralPath $active.State -Directory -Filter 'recovery-*' |
+        Where-Object { $deactivation.Contains($_.FullName) }
+    Assert-Tree $archivedUpdate.FullName $second
+    Assert-Hash (Get-TextHash (Get-ReceiptText $second $first)) (Join-Path $archivedUpdate.FullName 'installed.txt')
+    Assert-Absent $active.Target
+    Assert-Absent $active.Receipt
+    Assert-CachedRelease $active $first
+    Assert-CachedRelease $active $second
+    Assert-Hash (Get-TextHash 'Other skill') $otherSkill
+    Assert-Hash (Get-TextHash 'Fixture configuration') $configuration
+    Write-Output 'PASS Real update rename failure restores the prior release, and Deactivate works after Update'
+
+    $seeds = @{}
+    foreach ($release in @($first, $second)) {
+        $seeds[$release.Version] = New-Discovery "seed-$($release.Version)"
+        $null = Invoke-InstallAction Install $seeds[$release.Version] $release
+    }
+    $phaseDescriptions = [ordered]@{
+        'staged' = 'prior release active and intended release staged'
+        'tree-removed' = 'prior receipt still published and discovery slot empty'
+        'receipt-removed' = 'discovery slot empty, awaiting intended receipt'
+        'published' = 'intended receipt published and discovery slot empty'
+        'activated' = 'intended release already active'
+    }
+    foreach ($phase in $phaseDescriptions.Keys) {
+        $swap = New-InterruptedSwap "swap-$phase" $second $first $phase
+        Assert-RecoverableSwap $swap $second $first $phaseDescriptions[$phase]
+    }
+    $swap = New-InterruptedSwap 'rollback-published' $first $second 'published'
+    Assert-RecoverableSwap $swap $first $second $phaseDescriptions['published']
+    $null = Invoke-InstallAction Rollback $swap.Discovery $second
+    Assert-ActiveRelease $swap.Discovery $second $first
+    $null = Assert-Refused $swap.Recover 'Receipt fingerprints do not match'
+    foreach ($phase in @('staged', 'published')) {
+        $swap = New-InterruptedSwap "initial-$phase" $second $null $phase
+        $expected = if ($phase -eq 'staged') { $phaseDescriptions['receipt-removed'] } else { $phaseDescriptions['published'] }
+        Assert-RecoverableSwap $swap $second $null $expected
+    }
+    $swap = New-InterruptedSwap 'staged-zip' $second $null 'published'
+    $cached = Join-Path $swap.Discovery.State ($second.Hash.ToLowerInvariant() + '.zip')
+    $candidate = Join-Path $swap.Path 'candidate.zip'
+    [IO.File]::Move($cached, $candidate)
+    $installerLock = [IO.File]::Open((Join-Path $swap.Discovery.State 'installer.lock'), 'OpenOrCreate', 'ReadWrite', 'None')
+    try { $null = Assert-Refused $swap.Recover 'Could not lock' }
+    finally { $installerLock.Dispose() }
+    $wrong = $swap.Recover.Clone()
+    $wrong.Sha256 = $wrongHash
+    $null = Assert-Refused $wrong 'requires the exact intended version and trusted SHA-256'
+    Assert-Absent $cached
+    Assert-Absent $swap.Discovery.Target
+    Assert-Hash $second.Hash $candidate
+    Assert-RecoverableSwap $swap $second $null $phaseDescriptions['published']
+    Assert-Absent $candidate
+    Assert-CachedRelease $swap.Discovery $second
+    Write-Output 'PASS Recover across staged, retired, unreceipted, published and activated phases, including initial install and rollback'
+
+    foreach ($phase in @('legacy-exposed', 'legacy-unreceipted')) {
+        $swap = New-InterruptedSwap $phase $second $first $phase -Legacy
+        Assert-RecoverableSwap $swap $second $first 'legacy tree in discovery awaiting its receipt'
+    }
+    $swap = New-InterruptedSwap 'legacy-initial' $second $null 'legacy-exposed' -Legacy
+    Assert-RecoverableSwap $swap $second $null 'legacy tree in discovery awaiting its receipt'
+
+    $swap = New-InterruptedSwap 'legacy-restore' $second $first 'receipt-removed' -Legacy
+    [IO.Directory]::Move($swap.Displaced, $swap.Discovery.Target)
+    Assert-RecoverableSwap $swap $second $first 'legacy prior tree in discovery with its receipt in staging'
+
+    $swap = New-InterruptedSwap 'legacy-locked' $second $first 'legacy-exposed' -Legacy
+    $receiptLock = [IO.File]::Open($swap.Discovery.Receipt, 'Open', 'Read', 'Read')
+    try { $null = Assert-Refused $swap.Recover 'Suspend use of Guardian' }
+    finally { $receiptLock.Dispose() }
+    Assert-Absent $swap.Discovery.Target
+    Assert-Tree $swap.Path $second
+    Assert-Hash $swap.PriorHash $swap.Discovery.Receipt
+    Assert-RecoverableSwap $swap $second $first $phaseDescriptions['tree-removed']
+    Write-Output 'PASS Alpha.2 prior-receipt mismatch and unreceipted swaps recover, including a real failed recovery rename'
+
+    $swap = New-InterruptedSwap 'changed-receipt' $second $first 'published'
+    [IO.File]::WriteAllText($swap.SavedReceipt, (Get-ReceiptText $first).Replace("`r`n", "`n"), $utf8)
+    $savedHash = (Get-FileHash -LiteralPath $swap.SavedReceipt).Hash
+    $null = Assert-Refused $swap.Recover 'Receipt fingerprints do not match'
+    Assert-Absent $swap.Discovery.Target
+    Assert-Tree $swap.Path $second
+    Assert-Hash $savedHash $swap.SavedReceipt
+    Assert-Hash (Get-TextHash (Get-ReceiptText $second $first)) $swap.Discovery.Receipt
+
+    $swap = New-InterruptedSwap 'changed-legacy-tree' $second $first 'legacy-exposed' -Legacy
+    $altered = Join-Path $swap.Discovery.Target 'references\notes.md'
+    [IO.File]::WriteAllText($altered, 'Local edit', $utf8)
+    $null = Assert-Refused $swap.Recover 'Modified installation file'
+    Assert-Hash (Get-TextHash 'Local edit') $altered
+    Assert-Hash $swap.PriorHash $swap.Discovery.Receipt
+    Assert-Absent (Join-Path $swap.Path 'pending.txt')
+
+    $swap = New-InterruptedSwap 'ambiguous' $second $first 'receipt-removed'
+    $otherId = 'transaction-' + [Guid]::NewGuid().ToString('N')
+    $other = Join-Path $swap.Discovery.State $otherId
+    $null = [IO.Directory]::CreateDirectory($other)
+    [IO.File]::Copy($swap.StagedReceipt, (Join-Path $other 'installed.txt'))
+    $null = Assert-Refused $swap.Recover "Other pending transactions require operator review: $otherId"
+    Assert-Absent $swap.Discovery.Target
+    Assert-Absent $swap.Discovery.Receipt
+    Assert-Tree $swap.Path $second
+    Assert-Hash $swap.PriorHash $swap.SavedReceipt
+
+    $swap = New-InterruptedSwap 'unrecognized' $second $first 'legacy-exposed' -Legacy
+    $outsideReceipt = Join-Path $packages 'unrecognized-receipt.txt'
+    [IO.File]::Move($swap.StagedReceipt, $outsideReceipt)
+    $null = Assert-Refused (New-InstallArguments Update $swap.Discovery $second) 'Suspend use of Guardian'
+    $null = Assert-Refused $swap.Recover 'No transaction record or staged receipt'
+    Assert-Tree $swap.Discovery.Root $second
+    Assert-Hash $swap.PriorHash $swap.Discovery.Receipt
+    Assert-Hash (Get-TextHash (Get-ReceiptText $second $first)) $outsideReceipt
+    Write-Output 'PASS Changed receipts and trees, ambiguous staging and unrecognized alpha.2 state are preserved and refused'
 
     $cleanup = Get-Item -LiteralPath $fixture -Force
     if ($cleanup -isnot [IO.DirectoryInfo] -or $cleanup.FullName -cne $created.FullName -or

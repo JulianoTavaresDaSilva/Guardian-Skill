@@ -1,5 +1,14 @@
 # Changelog
 
+## 0.1.0-alpha.3
+
+Versão preliminar.
+
+- Inventário somente de leitura para Codex desktop e perfis gerenciados do Orca, com conferência de origem, versão e SHA-256 em sessões efetivas de Guardian e worker.
+- O instalador e a suíte de `08c974e6ce794abc30f6fbee4dffdc7fc66a8a41` foram exercitados em Windows PowerShell 5.1 com ZIPs sintéticos de hashes verificados. O ensaio cobriu rollback com reposição de cache, desativação com histórico e recuperação com estados de fase simulados e bloqueios reais de renomeação no scratch. Queda de energia, encerramento real do processo entre renomeações e falha real na renomeação final de ativação ficaram fora do ensaio. [Evidência da suíte](tests/scenarios.md#teste-local-do-instalador-windows)
+- O commit `32387822ca5b7242992fd25927e42079629d9739` implementa nas instruções da Guardian a liberação de dependências técnicas, o gate de qualidade e o gate de encerramento. As decisões de liberação e limpeza foram simuladas em mesa. Os efeitos reais de remoção continuam pendentes. [Cenários de aceite](tests/scenarios.md#aceite-da-alpha3)
+- Descoberta nos catálogos reais, adoção, demais gates de execução e isolamento do Worker Reviewer nativo seguem pendentes. O Guardian registra o digest final do pacote na execução candidata.
+
 ## 0.1.0-alpha.2
 
 Versão preliminar.
