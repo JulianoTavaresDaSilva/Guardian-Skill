@@ -2,7 +2,7 @@
 
 ## 0.1.0-alpha.2
 
-Mudanças preliminares em preparação.
+Versão preliminar.
 
 - Padrões para reaproveitar evidência vigente, direcionar leituras, reduzir a saída de ferramentas e delegar quando o benefício justificar a coordenação, com os gates de revisão e integração preservados.
 - Desativação de uma instalação gerenciada intacta com um único registro de versão. A operação verifica o cache, o recibo e a árvore e preserva a skill e o recibo para recuperação fora da descoberta. A reinstalação usa um ZIP confiável.

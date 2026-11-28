@@ -54,7 +54,7 @@ Para rollback, informe a versão exata e o checksum confiável da versão imedia
     -Sha256 $trustedPreviousSha256
 ```
 
-Para desativar, use a versão instalada e seu SHA-256 confiável. A operação requer uma instalação gerenciada intacta com um único registro de versão no recibo, sem versão anterior para rollback. O instalador verifica o ZIP em cache, o recibo e a árvore instalada. Em seguida, move a skill e o recibo para recuperação no diretório de estado irmão já existente, fora da descoberta. Após desativar, é possível reinstalar pelo procedimento de instalação com um ZIP confiável.
+Para desativar, use a versão instalada e seu SHA-256 confiável. A operação requer uma instalação gerenciada intacta com um único registro de versão no recibo, sem versão anterior para rollback. O instalador verifica o ZIP em cache, o recibo e a árvore instalada. Em seguida, move a skill e o recibo para uma pasta `recovery-*` no diretório de estado irmão, fora da descoberta. Após desativar, é possível reinstalar pelo procedimento de instalação com um ZIP confiável.
 
 ```powershell
 & $installer -Action Deactivate -DiscoveryRoot $discoveryRoot -Version $version `
