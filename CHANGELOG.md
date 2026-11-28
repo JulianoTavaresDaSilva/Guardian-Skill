@@ -1,5 +1,13 @@
 # Changelog
 
+## 0.1.0-alpha.3
+
+Versão preliminar.
+
+- Inventário somente de leitura para Codex desktop e perfis gerenciados do Orca, com conferência de origem, versão e SHA-256 em sessões efetivas de Guardian e worker.
+- Procedência do instalador e do pacote, diagnóstico de estados intermediários, verificação de restauração e critérios para rollback com reposição de cache e desativação com histórico.
+- A matriz de aceite registra casos de dependências, limpeza local e remota, e recuperação. A evidência histórica continua vinculada às versões ensaiadas. A descoberta e a orquestração nas sessões efetivas da alpha.3, os ensaios de recuperação e o gate de somente leitura do Worker Reviewer nativo seguem pendentes. [Cenários de aceite](tests/scenarios.md)
+
 ## 0.1.0-alpha.2
 
 Versão preliminar.
