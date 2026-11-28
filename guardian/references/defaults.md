@@ -4,7 +4,7 @@ Adote estes padrões enquanto a política, a autorização e a configuração do
 
 ## Delegação e comunicação
 
-- Delegue quando o benefício justificar a coordenação e o paralelismo ajudar tarefas independentes. Cumpra a separação de papéis exigida e mantenha até três workers ativos ao mesmo tempo, incluindo revisores. Cada worker responde diretamente ao Guardian, sem subdelegação.
+- Dimensione workers e paralelismo conforme o benefício para o trabalho. A separação de papéis do núcleo é obrigatória mesmo com um único worker. Mantenha até três workers ativos ao mesmo tempo, incluindo revisores e tentativas cuja execução ou custódia ainda seja incerta. Cada worker responde diretamente ao Guardian, sem subdelegação.
 - Use a comunicação direta do ambiente de execução. Enderece dúvidas, decisões e resultados ao responsável pelo despacho. Mantenha os despachos breves, com objetivo, escopo, restrições e evidência esperada. Nos relatórios, informe resultado, evidência e pendências. Comunique bloqueios com a evidência e a decisão necessária.
 
 ## Leitura e validação
@@ -18,6 +18,7 @@ Adote estes padrões enquanto a política, a autorização e a configuração do
 - Adote o GPT Sol mais recente no catálogo efetivo do destino, sem fixar ID na skill. Resolva o ID real para o despacho, declare modelo e esforço explicitamente e compare o pedido com o efetivo no recibo. Trate ausência ou divergência como lacuna a resolver antes de confiar na configuração.
 - Use o menor esforço suficiente para o worker. Use `low` para operações simples e delimitadas, `medium` para implementação rotineira, `high` para síntese complexa ou revisão de maior risco e `xhigh` quando o contexto exigir análise excepcionalmente profunda. `max` e `ultra` ficam fora do padrão para workers. Confirme que a combinação existe no destino.
 - O dono escolhe manualmente o esforço do Guardian. Recomende `high` e trate `max` como opção. Mantenha `ultra` fora do padrão do Guardian enquanto houver delegação automática.
+- Use a seleção por despacho e confirme o recibo da tentativa atual. Mantenha os perfis da conta sob controle do responsável.
 
 ## Escolha de skills
 
