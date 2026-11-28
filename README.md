@@ -30,7 +30,7 @@ Raiz incorreta, origem ou identidade ambígua, ou evidência insuficiente para e
 
 1. Obtenha autorização para instalar ou alterar a Guardian no ambiente de destino. Confirme a conta, o host e o diretório efetivo de descoberta do Codex que executará Guardian e workers. Se os destinos forem diferentes, confirme cada um. Use o caminho absoluto de um diretório existente em volume local, abaixo da raiz do volume e acessível sem links simbólicos, junções ou outros pontos de reanálise.
 2. Obtenha o instalador revisado e o ZIP da versão exata pelo canal autorizado do repositório privado `JulianoTavaresDaSilva/Guardian-Skill`. Registre a origem, a versão, o SHA completo do commit do pacote e o SHA completo do commit de origem do instalador. Para um instalador recebido como arquivo, registre e confira também o SHA-256 do próprio `.ps1` contra a referência confiável aplicável. Obtenha o SHA-256 esperado do ZIP por um canal confiável separado, vinculado à versão e ao artefato pela fonte responsável, e compare-o com o hash do ZIP recebido. Guarde os valores com seus rótulos para atualização ou rollback. O SHA-256 do ZIP identifica o pacote, enquanto o SHA-256 do `SKILL.md` identifica o arquivo lido pela sessão e deve corresponder à entrada do manifesto.
-3. Em Windows PowerShell 5.1, consulte a ajuda do [instalador](scripts/install-guardian.ps1). Use os exemplos correspondentes à operação autorizada. Reserve as alterações da skill para um intervalo em que os Runs que dependem dela possam terminar ou seguir com a versão registrada, sem trocar os arquivos em uso por esses Runs.
+3. Em Windows PowerShell 5.1, consulte a ajuda do [instalador](scripts/install-guardian.ps1). Os exemplos de rollback e recuperação abaixo seguem o contrato revisado em `08c974e6ce794abc30f6fbee4dffdc7fc66a8a41`. Reserve as alterações da skill para um intervalo em que os Runs que dependem dela possam terminar ou seguir com a versão registrada, sem trocar os arquivos em uso por esses Runs.
 
 ```powershell
 $installer = (Resolve-Path -LiteralPath '.\scripts\install-guardian.ps1').Path
@@ -58,11 +58,33 @@ if ((Get-FileHash -LiteralPath $nextPackagePath -Algorithm SHA256).Hash -ine $tr
     -Sha256 $trustedNextSha256 -PackagePath $nextPackagePath
 ```
 
-Para a alpha.3, consulte `Get-Help` do instalador revisado para os comandos exatos de `Rollback`, `Deactivate` e `Recover`. O rollback usa a versão imediatamente anterior do recibo e seu SHA-256 confiável. Com cache ausente, forneça o ZIP confiável dessa versão para repor o cache pelo fluxo documentado na ajuda. A versão deslocada pelo rollback passa a ser a anterior. A desativação exige instalação gerenciada íntegra e verificada, inclusive quando o recibo contém histórico. Use a versão ativa e seu SHA-256 confiável. A recuperação deve preservar a skill e o recibo com seu histórico fora da descoberta. Após desativar, uma reinstalação exige ZIP confiável e a verificação de uma instalação nova.
+### Rollback e desativação
+
+Para rollback, informe a versão imediatamente anterior do recibo e seu SHA-256 de fonte confiável. Se o ZIP anterior estiver ausente do cache, indique o caminho do ZIP confiável em `$trustedPreviousZip` para repor a entrada. Se o cache já estiver disponível, omita `-PackagePath`. Uma entrada existente precisa passar pela verificação. A versão deslocada pelo rollback passa a ser a anterior.
+
+```powershell
+& $installer -Action Rollback -DiscoveryRoot $discoveryRoot -Version $previousVersion `
+    -Sha256 $trustedPreviousSha256 -PackagePath $trustedPreviousZip
+```
+
+Para `Deactivate`, consulte o `Get-Help` do instalador. A desativação exige uma instalação gerenciada íntegra e verificada, inclusive quando o recibo contém histórico. Use a versão ativa e seu SHA-256 confiável. O instalador preserva a skill e o recibo completo em `recovery-*`, fora da descoberta. Após desativar, uma reinstalação exige ZIP confiável e a verificação de uma instalação nova.
 
 O instalador gerencia `<DiscoveryRoot>\guardian` e reserva o diretório irmão `<DiscoveryRoot>.guardian-installer` para o lock, o recibo `installed.txt`, os ZIPs nomeados por SHA-256 e as pastas `transaction-*`. Preserve esse estado para rollback e diagnóstico. Mantenha perfis, outras skills, projetos e registros de Runs no contexto que já os administra. Use os mecanismos do Run para preservar IDs, custódia e evidência ao trocar de sessão.
 
-Se houver falha ou interrupção, registre comando, versão, mensagem, fase e caminhos envolvidos. Preserve o lock, a árvore ativa, o recibo com histórico, os ZIPs, o staging e as pastas de transação ou recuperação. Identifique se há operação ativa, preparação anterior à troca, troca interrompida, estado já restaurado ou commit concluído com limpeza pendente. Compare os estados presentes com os hashes e recibos esperados. Confira também o destino e a área de recuperação após desativação interrompida. Colisão com cópia não gerenciada, cache ausente ou divergente, arquivos alterados, entradas estranhas e inconsistência entre recibo e árvore exigem diagnóstico antes de qualquer nova tentativa. Com a operação anterior encerrada e o estado identificado, siga a ajuda da versão para a recuperação autorizada e confira árvore, hashes, recibo e histórico restaurados antes de retomar. Preserve os diagnósticos no ambiente autorizado e omita caminhos privados e dados sensíveis ao compartilhar evidências.
+### Recuperar uma ativação interrompida
+
+1. Suspenda o uso da Guardian diante de interrupção ou inconsistência. Uma troca da alpha.2 pode ter deixado uma árvore visível sem recibo correspondente. Registre comando, versão, mensagem, caminhos e possível operação em andamento. Preserve o lock, a árvore, os recibos, o cache, o staging e as pastas de recuperação.
+2. Com a operação anterior encerrada, identifique no diagnóstico o nome exato da pasta de transação, no formato `transaction-<32 hex>` com dígitos hexadecimais minúsculos. Leia a primeira linha de `installed.txt` no staging para identificar a versão pretendida. Se o recibo já tiver sido publicado, leia `installed.txt` na raiz do diretório de estado. Confirme a versão pretendida e obtenha o SHA-256 esperado do ZIP em um registro confiável da versão, independente do recibo.
+3. Inspecione a fase com o instalador revisado antes de recuperar. Se a inspeção confirmar o estado e a recuperação estiver autorizada, repita o mesmo comando sem `-Inspect` para concluir a ativação da versão pretendida.
+
+   ```powershell
+   & $installer -Action Recover -DiscoveryRoot $discoveryRoot -TransactionId $transactionId `
+       -Version $intendedVersion -Sha256 $trustedIntendedSha256 -Inspect
+   ```
+
+4. Confira a árvore inteira e seus hashes, o recibo ativo e seu histórico. Verifique a descoberta em sessões novas de Guardian e worker antes de retomar o uso.
+
+Em caso de `Deactivate` interrompido ou evidência ausente, ambígua ou divergente, preserve o estado para revisão autorizada. Na desativação interrompida, confira o destino, a pasta `recovery-*` e o recibo possivelmente ainda na raiz do estado. Mantenha os recibos intactos e deixe estados desconhecidos fora de adoção. Preserve os diagnósticos no ambiente autorizado e omita caminhos privados e dados sensíveis ao compartilhá-los.
 
 ### Confirmar descoberta e versão
 
@@ -130,6 +152,8 @@ $localTestSha256 = (Get-FileHash -LiteralPath $packagePath -Algorithm SHA256).Ha
 ```
 
 Anote `$localTestSha256` no momento da geração confiável. O valor serve para verificar este ZIP de teste. Para ensaiar a validação de estrutura, manifesto e hashes, use o instalador revisado apenas em um diretório recém-criado na área descartável. Compare o ZIP com o digest anotado na geração. Esse procedimento não publica uma versão.
+
+Na execução candidata da alpha.3, o Guardian registra o SHA-256 do ZIP final junto da versão, da origem e dos commits exatos usados para o pacote e o instalador.
 
 ```powershell
 $testRoot = Join-Path $scratch 'skills'
