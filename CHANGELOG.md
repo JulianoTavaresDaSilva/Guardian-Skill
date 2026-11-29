@@ -6,8 +6,7 @@
 
 ## 0.1.0-alpha.3
 
-- Conferência de origem, versão e SHA-256 da skill em sessões do Codex e do Orca.
-- Liberação de dependências técnicas e verificações de qualidade e de encerramento. As decisões foram simuladas. Os efeitos reais de remoção e a adoção em projetos continuam pendentes.
+- Define quando liberar dependências técnicas, estabelece o gate de encerramento e orienta a conferência da origem da skill na sessão de destino.
 
 ## 0.1.0-alpha.2
 
