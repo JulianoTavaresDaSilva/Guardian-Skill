@@ -6,14 +6,14 @@ Forneça um despacho autocontido com Run, projeto, destino e base exata, objetiv
 
 Provisione os ambientes de edição isolados em série por repositório, especialmente no Windows. Com os ambientes prontos, execute em paralelo os trabalhos independentes com arquivos, interfaces e recursos compatíveis, dentro do limite de workers. Isole portas e temporários quando puderem colidir. O worker confirma checkout, base, instruções e dependências antes de editar. Preserve alterações preexistentes e reporte divergências que afetem o escopo.
 
-Quando a Guardian estiver ativa na coordenação, o worker confirma a descoberta, o acesso e a versão da própria skill Guardian em sua sessão. A ativação na sessão do Guardian deixa essa verificação em aberto no worker. Se algum ponto ficar sem confirmação, registre a lacuna e a alternativa autorizada, quando houver.
+O despacho define a responsabilidade e os limites do worker. Para skills pertinentes ao despacho, siga os [padrões de descoberta e seleção](defaults.md#skills). A disponibilidade em outra sessão ainda exige confirmação no destino.
 
 ## Aceitar e revisar
 
-- O worker reporta pelo canal do despacho o que fez, o que verificou e o que falta. Inclui branch, base, HEAD, arquivos, validações com resultados e diagnóstico relevante. Registre a intenção e as evidências sem expor credenciais.
-- Informe por skill a origem, a versão identificável, o acesso confirmado, o uso efetivo e a finalidade do uso. Registre também as skills solicitadas que ficaram indisponíveis ou sem uso e as lacunas de confirmação.
+- O worker reporta pelo canal do despacho o resultado, branch, base, HEAD, arquivos, validações, diagnóstico e pendências. Inclua as skills usadas e indique origem, versão identificável e lacunas relevantes. Preserve o diagnóstico sem expor dados sensíveis.
 - Use dependências nativas apenas para pré-requisitos técnicos em que a conclusão do Task basta para iniciar o dependente, inclusive quando o relato contém falhas. Se o dependente exigir entrega aprovada, deixe-o fora da liberação automática por `worker_done`. O Guardian inspeciona o resultado, aceita as evidências e libera esse trabalho após veredito explícito favorável no estado vigente. Despache os trabalhos independentes elegíveis sem esperar esse veredito.
-- Atribua a revisão a alguém independente do autor e conforme a separação de papéis do núcleo. Avalie o diff contra a base atual, confira a CI e os demais checks obrigatórios vigentes, e emita veredito com achados e evidência vinculada ao HEAD completo. Reabra a revisão após mudança relevante no conteúdo, base, requisitos ou contexto. Se apenas a identidade do HEAD mudar, confirme o conteúdo e renove o veredito para o novo HEAD com as validações vigentes.
+- O Guardian revisa, valida e emite o veredito técnico das entregas dos workers. Encaminhe os achados ao worker responsável e revise a correção. Quando a documentação de autoria do Guardian exigir revisão independente, atribua-a a um worker que não seja autor da mudança. A revisão exigida fica pendente até haver um revisor independente.
+- Avalie o diff contra a base atual e vincule os achados, as validações aplicáveis e o veredito ao HEAD completo. Reabra a revisão após mudança relevante no conteúdo, base, requisitos ou contexto. Se mudar apenas o SHA, confirme o conteúdo e renove o veredito com as validações vigentes.
 
 ## Entregar, retomar e limpar
 

@@ -1,8 +1,9 @@
 # Changelog
 
-## Alterações não lançadas
+## 0.2.0-alpha.1
 
-- Simplificação do repositório para manter a skill e a documentação essencial. A instalação documentada usa o `skill-installer` oficial do Codex.
+- Estabelece o Guardian como líder técnico da sessão, responsável por revisão, validação e integração. Workers implementam código. A manutenção de documentação segue as regras de autoria e revisão aplicáveis.
+- Simplifica o onboarding e a seleção de modelo, esforço e skills. Mantém a entrega por PR e o gate de encerramento e trata CI e testes automatizados conforme os requisitos do projeto.
 
 ## 0.1.0-alpha.3
 
@@ -11,7 +12,6 @@
 ## 0.1.0-alpha.2
 
 - Padrões para reaproveitar evidências, direcionar leituras e delegar conforme o benefício, com revisão independente e controle de integração.
-- A versão estável depende da comprovação de que o Worker Reviewer nativo opera somente em leitura e emite um veredito auditável vinculado ao despacho e ao HEAD revisado.
 
 ## 0.1.0-alpha.1
 
