@@ -42,7 +42,7 @@ Após integração efetiva, aplique este gate antes de executar a limpeza ou dec
 
    | Operação | Resultado a confirmar e registrar |
    | --- | --- |
-   | Arquivar ou encerrar a sessão do worker | A sessão elegível foi arquivada ou encerrada pelo mecanismo nativo e o histórico continua acessível. Confirme a liberação e preserve sessões ainda em uso ou com custódia incerta. |
+   | Arquivar ou encerrar a sessão do worker | Confirme o estado observado da sessão elegível, inclusive se o Orca a fechou automaticamente antes do merge. Antes de remover recursos, confirme no gate pós-merge que o histórico continua acessível e que a custódia foi liberada. Preserve sessões e recursos ainda em uso ou com custódia incerta. |
    | Remover a worktree | A worktree alvo estava limpa e liberada por seus usuários, e deixou de existir no Orca e na listagem do Git, conforme aplicável. |
    | Apagar a branch local | A branch deixou de existir entre as refs locais. Confira o upstream configurado antes de usar `git branch -d`: o Git verifica a integração nesse upstream ou, se ele não estiver configurado, no `HEAD`. Use a prova do passo 1 para a integração no destino real. [Manual do Git](https://git-scm.com/docs/git-branch#Documentation/git-branch.txt--d) |
    | Apagar a branch remota | A ref exata deixou de existir no repositório remoto correto, por observação direta e com as permissões atuais. |
