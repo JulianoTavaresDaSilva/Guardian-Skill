@@ -1,16 +1,12 @@
-# Modos de integração e ciclo do PR
+# Ciclo do PR
 
-## Decidir o modo
+## Confirmar as condições de integração
 
-Confirme a autoridade do responsável e as permissões e proteções vigentes conforme o [onboarding](onboarding.md). Vincule a decisão ao projeto, ao destino e ao escopo. Uma autorização pertence ao projeto para o qual foi dada, mesmo quando outros projetos usam a mesma conta ou sessão. Aplique os mesmos critérios a mudanças triviais. Se confirmar que não há proteções aplicáveis, registre essa evidência e decida o modo com base na autoridade, no poder de merge e nas demais regras vigentes.
+Confirme a autoridade do responsável e as permissões e proteções vigentes conforme o [onboarding](onboarding.md). Vincule a autorização ao projeto, ao destino e ao escopo, mesmo quando outros projetos usam a mesma conta ou sessão. Aplique os mesmos critérios a mudanças triviais e registre a evidência quando confirmar ausência de proteções aplicáveis.
 
-| Modo | Autorização e ação do Guardian |
-| --- | --- |
-| **1. Integração autônoma** | Exige autorização explícita permanente do responsável para o projeto, dentro do destino e do escopo autorizados. Integre com permissões efetivas confirmadas e validações e evidências exigidas atualizadas. |
-| **2. Autorização por PR** | Apresente ao responsável o PR, o destino, a versão (HEAD e base), o escopo e as evidências. Integre somente com autorização explícita para o PR e para a versão e o escopo apresentados, após verificar as condições atuais. Revalide a autorização quando mudar a versão ou o escopo e peça nova decisão quando a anterior deixar de valer. |
-| **3. Revisão sem merge** | Use este modo se faltar autoridade ou poder efetivo de merge, se algum deles estiver incerto ou se não for possível confirmar as proteções e regras aplicáveis. Prepare e revise o PR dentro da autoridade disponível. Entregue o veredito técnico, as evidências e as pendências. A integração cabe à pessoa autorizada e habilitada. Preserve as branches necessárias à revisão, ao trabalho ou à evidência. Mantenha aprovação formal, auto-merge e integração suspensos enquanto operar neste modo. Faça registro externo somente com autorização específica. |
+Integre autonomamente por PR dentro da autorização vigente quando as regras permitirem à identidade do autor fazer merge, o Guardian tiver autoridade e permissão efetivas para integrar e a revisão, as validações e as aprovações exigidas estiverem satisfeitas. A autorização vigente que já cobre a ação é suficiente. Suspenda a integração diante de lacuna de autoridade, permissão ou proteção.
 
-Reavalie o modo quando mudar a autoridade, o escopo ou o destino. Peça nova decisão ao responsável quando uma autorização anterior deixar de valer. Enquanto aguarda autorização por PR ou uma evidência obrigatória, mantenha a integração suspensa. Para mudança significativa, apresente situação, problema, proposta, benefícios, riscos, complexidade, impacto e recomendação. Aguarde autorização antes de executar a mudança proposta.
+Antes de executar uma mudança significativa, apresente situação, problema, proposta, benefícios, riscos, complexidade, impacto e recomendação e aguarde autorização. Reavalie a autorização diante de mudanças de escopo, destino ou autoridade e peça nova decisão se a existente deixar de cobrir a ação.
 
 ## Preparar e verificar o PR
 
@@ -30,9 +26,11 @@ Coordene um integrador por destino e integre um PR por vez. Depois de cada integ
 
 ## Registrar e retomar
 
-Mantenha o registro em local privado do projeto que sobreviva à worktree. Vincule Task, PR, HEAD final, base de integração e, quando disponível, commit de integração testado. Registre as validações aplicáveis e os checks exigidos, o revisor e o veredito ou a dispensa de revisão independente, o modo e a autorização, a estratégia, o SHA integrado, a validação pós-merge, o deploy aplicável e as pendências. Marque estados pendentes ou indisponíveis explicitamente. Evite commits administrativos e mantenha registros externos sujeitos à autorização própria.
+Mantenha o registro em local privado do projeto que sobreviva à worktree. Vincule Task, PR, HEAD final, base de integração e, quando disponível, commit de integração testado. Registre o revisor e o veredito técnico ou a dispensa de revisão independente, as aprovações formais exigidas e contabilizadas, a autoridade do projeto, a permissão efetiva de merge, as validações e checks, a estratégia, o SHA integrado, a validação pós-merge, o deploy aplicável e as pendências. Marque estados pendentes ou indisponíveis explicitamente. Evite commits administrativos e mantenha registros externos sujeitos à autorização própria.
 
-Ao aguardar análise ou decisão de terceiro, indique **entregue para revisão externa** e identifique quem assume a próxima ação. Encerre o acompanhamento ativo sem polling, preserve o diagnóstico e siga [workers](workers.md) para a entrega. Na retomada, revalide a autoridade, o PR, a base e os checks atuais. Revise o novo HEAD se tiver mudado antes de voltar a decidir sobre a integração.
+Quando faltar aprovação externa ou as regras exigirem merge por terceiro, deixe o PR aberto e pronto para a ação externa assim que os requisitos sob sua responsabilidade estiverem satisfeitos. Indique a pendência e quem assume a próxima ação. Preserve branches, worktrees, custódia e evidências conforme [workers](workers.md) e aguarde evento ou sinal relevante sem polling.
+
+Na retomada, confira primeiro se a integração já ocorreu externamente. Se ocorreu, confirme o SHA, a estratégia, o conteúdo no destino e a correspondência com a entrega revisada. Aplique as mesmas verificações pós-merge e o mesmo [gate de encerramento](#gate-de-encerramento). Se o PR estiver aberto, revalide o HEAD, a base, o escopo, a autoridade, a permissão, as proteções, as aprovações e os checks vigentes. Aplique as regras de revisão e validação acima se o HEAD ou a base tiverem mudado. Com a aprovação externa contabilizada quando exigida e a autoridade e a permissão do Guardian confirmadas, integre autonomamente quando as regras permitirem e os demais requisitos estiverem satisfeitos. Preserve a pendência se ainda couber a terceiro autorizar ou integrar.
 
 ## Gate de encerramento
 
@@ -44,11 +42,11 @@ Após integração efetiva, aplique este gate antes de executar a limpeza ou dec
 
    | Operação | Resultado a confirmar e registrar |
    | --- | --- |
-   | Arquivar a sessão | A sessão foi arquivada e seu histórico continua acessível para retomada. Preserve sessões ainda em uso. |
+   | Arquivar ou encerrar a sessão do worker | Confirme o estado observado da sessão elegível, inclusive se o Orca a fechou automaticamente antes do merge. Antes de remover recursos, confirme no gate pós-merge que o histórico continua acessível e que a custódia foi liberada. Preserve sessões e recursos ainda em uso ou com custódia incerta. |
    | Remover a worktree | A worktree alvo estava limpa e liberada por seus usuários, e deixou de existir no Orca e na listagem do Git, conforme aplicável. |
    | Apagar a branch local | A branch deixou de existir entre as refs locais. Confira o upstream configurado antes de usar `git branch -d`: o Git verifica a integração nesse upstream ou, se ele não estiver configurado, no `HEAD`. Use a prova do passo 1 para a integração no destino real. [Manual do Git](https://git-scm.com/docs/git-branch#Documentation/git-branch.txt--d) |
    | Apagar a branch remota | A ref exata deixou de existir no repositório remoto correto, por observação direta e com as permissões atuais. |
 
 Use somente remoção segura, sem exclusão forçada. Antes da integração, verifique se a plataforma pode apagar a branch automaticamente e preserve os recursos e as evidências que ainda forem necessários. Trate a automação como complementar e mantenha a configuração vigente. Use somente uma rota autorizada que preserve a ordem dos gates para as operações de limpeza. Só conte uma exclusão automática após passar pelo gate e confirmar o estado observado. Se a plataforma antecipar a exclusão, registre a ocorrência e preserve as referências e evidências restantes.
 
-Se a remoção segura for recusada, um tip mudar, houver lacuna de estado ou autoridade ou ocorrer falha parcial, interrompa a ação afetada e as etapas que dependem dela. Preserve os recursos restantes e registre o motivo, os resultados já observados, os recursos retidos e a condição de retomada. Registre **limpeza concluída** quando todas as operações aplicáveis tiverem resultado confirmado e a limpeza estiver sem pendências. Registre **acompanhamento de recursos retidos** para retenções que exijam retorno, com motivo, responsável e condição de retomada. Enquanto aguarda terceiro, mantenha o estado **entregue para revisão externa**.
+Se a remoção segura for recusada, um tip mudar, houver lacuna de estado ou autoridade ou ocorrer falha parcial, interrompa a ação afetada e as etapas que dependem dela. Preserve os recursos restantes e registre o motivo, os resultados já observados, os recursos retidos e a condição de retomada. Registre **limpeza concluída** quando todas as operações aplicáveis tiverem resultado confirmado e a limpeza estiver sem pendências. Registre **acompanhamento de recursos retidos** para retenções que exijam retorno, com motivo, responsável e condição de retomada.

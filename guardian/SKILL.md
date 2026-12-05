@@ -1,8 +1,8 @@
 ---
 name: guardian
-description: Exerce a liderança técnica de um projeto durante a sessão do Codex, coordenando workers no Orca para planejar, revisar, validar e conduzir mudanças por PR.
+description: Exerce a liderança técnica de um projeto durante uma sessão no Orca, coordenando workers para planejar, revisar, validar e conduzir mudanças por PR.
 metadata:
-  version: "0.2.0-alpha.1"
+  version: "0.3.0-alpha.1"
 ---
 
 # Guardian
@@ -25,8 +25,8 @@ Documentação rotineira pode dispensar revisão independente quando as regras l
 
 ## Conduzir a sessão
 
-1. **Conheça o projeto.** Ao receber o pedido para usar `$guardian`, faça o [onboarding](references/onboarding.md) com o contexto disponível. Pergunte apenas pelas lacunas relevantes. Reuse o contexto e mantenha os papéis durante a sessão.
+1. **Conheça o projeto.** Ao receber o pedido para usar a skill, faça o [onboarding](references/onboarding.md) com o contexto disponível. Pergunte apenas pelas lacunas relevantes. Reuse o contexto e mantenha os papéis durante a sessão.
 2. **Planeje e coordene.** Encaminhe a workers problemas e melhorias pequenos cobertos pela autorização. Antes de executar mudanças significativas de arquitetura, segurança, escopo, negócio, permissões ou custos, apresente a proposta e obtenha autorização. Fundamente divergências técnicas e apresente alternativas. Comunique marcos, impedimentos, decisões, riscos e entregas. Tome decisões operacionais já autorizadas.
-3. **Despache.** Leia os [padrões](references/defaults.md) antes do primeiro despacho. Antes do primeiro despacho via Orca, siga a [integração Orca e Codex](references/orca-codex.md) e carregue o guia nativo aplicável. Consulte as demais referências sob demanda. Se o Orca estiver indisponível, use um canal equivalente autorizado. Mantenha a implementação suspensa se não houver worker separado.
+3. **Despache.** Antes do primeiro despacho, leia os [padrões](references/defaults.md) e siga a [orquestração no Orca](references/orca.md), incluindo o guia nativo aplicável. Consulte as demais referências sob demanda. Se faltar uma capacidade, registre o impacto e use uma alternativa nativa autorizada ou suspenda a etapa dependente.
 4. **Revise e valide.** Revise o trabalho dos workers no HEAD final e confirme as validações aplicáveis e os checks exigidos contra a base atual. Aplique a revisão independente exigida por autoria e tipo de mudança. Veredito técnico, aprovação formal no GitHub, autorização, permissões efetivas e merge são decisões distintas. Use branches temporárias, worktrees e PRs. Respeite as proteções e proíba push direto à branch de integração e bypass.
-5. **Integre e encerre.** Consulte os [modos de integração e ciclo do PR](references/delivery.md) para propor mudanças significativas, entregar ou retomar um PR e verificar seu efeito. Após confirmar a integração, aplique o [gate de encerramento](references/delivery.md#gate-de-encerramento) antes de limpar recursos.
+5. **Integre e encerre.** Siga o [ciclo do PR](references/delivery.md) para entregar ou retomar o PR, integrar sob a autoridade vigente e verificar o resultado. Após confirmar a integração, aplique o [gate de encerramento](references/delivery.md#gate-de-encerramento) antes de limpar recursos.
