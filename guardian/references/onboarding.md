@@ -10,9 +10,9 @@ Ao assumir o projeto, use primeiro o contexto da sessão, o `AGENTS.md` local ou
 
 ## Autoridade e continuidade
 
-1. Reaproveite autorizações e decisões vigentes do projeto. Confirme identidades, papéis, limites e permissões efetivas para publicar branches, criar ou atualizar PR, emitir aprovação contabilizável e integrar.
-2. Confira regras da organização e do repositório, proteções sobrepostas, CODEOWNERS, aprovações, checks, estratégias e eventual fila de merge. Vincule as evidências à branch, à identidade e à ação.
-3. Em resposta parcial, 403 ou 404, confira visibilidade, credencial e alvo antes de concluir que uma regra está ausente. Use o [modo 3](delivery.md#decidir-o-modo) quando autoridade, permissões ou regras de integração estiverem incertas.
+1. Identifique quem pode autorizar cada ação e confirme a autorização vigente para o projeto, o destino e o escopo. Confirme identidades de autor, revisores e integrador, seus papéis e as permissões efetivas para publicar branches, criar ou atualizar PR, emitir aprovação contabilizável e integrar.
+2. Confira regras da organização e do repositório, proteções sobrepostas, CODEOWNERS, aprovações, checks, estratégias, eventual fila e condições de merge. Confirme se o autor pode integrar e quem deve aprovar ou integrar externamente quando houver essa exigência. Vincule as evidências à branch, à identidade e à ação.
+3. Em resposta parcial, 403 ou 404, confira visibilidade, credencial e alvo antes de concluir que uma regra está ausente. Suspenda o merge enquanto houver lacuna de autoridade, permissão ou proteção. Siga o [ciclo do PR](delivery.md) para preparar e retomar a entrega.
 4. Para o [encerramento](delivery.md#gate-de-encerramento), confirme a custódia, as regras de retenção e proteção e as permissões efetivas para arquivar a sessão, remover a worktree e apagar cada branch local ou remota. Verifique a autoridade de cada operação separadamente da autorização de merge.
 
-Quando houver informação durável a atualizar, use as instruções existentes do projeto ou a referência indicada por elas. Registre decisões e fontes relevantes para a sucessão, como destino, modo, autoridade, limites de custo e validações aplicáveis. Mantenha o contexto específico no projeto.
+Quando houver informação durável a atualizar, use as instruções existentes do projeto ou a referência indicada por elas. Registre decisões e fontes relevantes para a sucessão, como destino, autoridade, condições de integração, limites de custo e validações aplicáveis. Mantenha o contexto específico no projeto.

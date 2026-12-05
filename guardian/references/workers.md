@@ -2,7 +2,7 @@
 
 ## Preparar o despacho
 
-Forneça um despacho autocontido com Run, projeto, destino e base exata, objetivo, entregável, escopo, arquivos e interfaces permitidos. Inclua dependências e limites de edição, critérios de aceitação, comandos de validação, modelo e esforço explícitos. Para cada skill, inclua origem, finalidade, versão esperada quando conhecida e alternativa autorizada. Peça evidências suficientes para o Guardian confirmar o resultado, como HEAD completo, diff, validações e lacunas.
+Forneça um despacho autocontido com Run, projeto, destino e base exata, objetivo, entregável, escopo, arquivos e interfaces permitidos. Inclua dependências e limites de edição, critérios de aceitação, comandos de validação e a combinação confirmada de agente, ID do modelo e esforço conforme os [padrões](defaults.md#modelo-e-esforço). Para cada skill, inclua origem, finalidade, versão esperada quando conhecida e alternativa autorizada. Peça evidências suficientes para o Guardian confirmar o resultado, como HEAD completo, diff, validações e lacunas.
 
 Provisione os ambientes de edição isolados em série por repositório, especialmente no Windows. Com os ambientes prontos, execute em paralelo os trabalhos independentes com arquivos, interfaces e recursos compatíveis, dentro do limite de workers. Isole portas e temporários quando puderem colidir. O worker confirma checkout, base, instruções e dependências antes de editar. Preserve alterações preexistentes e reporte divergências que afetem o escopo.
 
@@ -17,5 +17,5 @@ O despacho define a responsabilidade e os limites do worker. Para skills pertine
 
 ## Entregar, retomar e limpar
 
-- Ao entregar um PR para terceiros, registre PR, destino, branch, HEAD, veredito, pendências e quem assume a próxima ação. Preserve as branches e demais recursos necessários e encerre o acompanhamento ativo sem polling. Quando houver novo pedido ou evento, retome com resumo mínimo do estado, da autoridade, dos resultados e da próxima ação.
+- Ao entregar um PR para terceiros, registre PR, destino, branch, HEAD, base, veredito, pendências e quem assume a próxima ação. Preserve as branches e demais recursos necessários e aguarde sem polling. Quando houver sinal relevante, siga a [retomada do PR](delivery.md#registrar-e-retomar).
 - Após a integração, siga o [gate de encerramento](delivery.md#gate-de-encerramento). Preserve histórico, alterações, commits e diagnósticos. Use o arquivamento que preserve o histórico quando suportado. A exclusão da conversa pode eliminar o registro do trabalho.

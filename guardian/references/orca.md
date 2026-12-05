@@ -1,9 +1,10 @@
-# Integração Orca e Codex
+# Orquestração no Orca
 
 ## Descobrir e confirmar execução
 
-- Resolva o executável Orca desta sessão conforme a instrução de descoberta instalada. Carregue o guia nativo versionado de `orchestration` pelo subcomando `skills get orchestration` quando disponível. Consulte as referências do próprio guia sob demanda e o `--help` do comando para sintaxe disponível. Preserve a distinção entre ambiente local e host pareado. Use os mecanismos e flags confirmados para aquela versão, sem copiar guias de skills externas para esta skill.
-- Use um Run exclusivo para o trabalho coordenado. Registre os IDs de Run, Task e Dispatch. O Task descreve o trabalho e o Dispatch identifica uma tentativa ou atribuição. Confira no recibo o destino efetivo, incluindo host e workspace, além de agente, modelo e esforço pedidos e efetivos. Confira a base e o acesso às skills dentro da sessão. Se o recibo omitir um campo, consulte uma evidência de execução autorizada ou registre-o como não confirmado.
+- Resolva o executável Orca da sessão pela instrução de descoberta instalada e carregue o guia nativo versionado com `skills get orchestration` onde suportado. Consulte as referências do guia sob demanda e confirme a sintaxe e as capacidades pelo `--help` efetivo. Distinga o host do Run do host de execução, inclusive em ambiente pareado. [Orquestração no Orca](https://orca.dev/docs/cli/orchestration) · [Skills do Orca](https://orca.dev/docs/cli/skills)
+- Identifique os agentes disponíveis no host ou workspace de destino com `agent installed` e consulte o catálogo do agente com `agent models`, onde suportados. O ID do agente seleciona o runtime. O ID do modelo pertence ao catálogo do provedor acessível por esse runtime. Confirme as capacidades reais do agente e da rota de lançamento, incluindo seleção de modelo e esforço, limites de override e diferenças entre chat e terminal quando pertinentes. Se a rota depender de perfil ou padrões, verifique os valores efetivos conforme os [padrões](defaults.md#modelo-e-esforço).
+- Use um Run exclusivo para o trabalho coordenado. Registre os IDs de Run, Task e Dispatch. O Task descreve o trabalho e o Dispatch identifica uma tentativa ou atribuição. Confira no recibo o destino efetivo, incluindo host e workspace, o tipo de sessão e o agente, modelo e esforço pedidos e efetivos. Confira a base e o acesso às skills dentro da sessão. Se o recibo omitir um campo, busque evidência autorizada ou registre a lacuna e seu impacto. Use uma alternativa nativa do Orca autorizada e confirmada ou suspenda a etapa que dependa da capacidade ausente ou incerta.
 
 ## Coordenar e recuperar
 
@@ -13,6 +14,7 @@
 - Diferencie falha de lançamento, falha durante a execução e estado incerto. No lançamento, inspecione etapa, erro e recursos residuais. Após o início, verifique resultado, diagnóstico, último estado e o trabalho já produzido. Em estado incerto, confira a identidade do Dispatch e a liveness na inspeção de worker indicada pelo guia. Silêncio, timeout ou liveness não verificável são insuficientes para concluir que o worker saiu.
 - Use a recuperação documentada para a versão instalada e o mesmo Task quando autorizada. Confirme que a tentativa anterior terminou ou foi tratada pelo mecanismo apropriado antes de reatribuir. Preserve histórico e recursos em custódia incerta e conte a tentativa no limite de workers até esclarecer execução e custódia. Se o limite impedir novo despacho, aguarde o evento ou a decisão necessária. Só retome quando puder evitar execução duplicada, com o estado do checkout e da tentativa anterior entendido e os gates vigentes atendidos.
 - Se precisar trocar de sessão, preserve alterações, branch, HEAD e diagnósticos em meios autorizados. Registre o Run, o Task, o Dispatch, a base, as decisões, as validações pendentes e quem detém a execução. Retome em sessão confirmada com o mínimo de contexto necessário e verifique a continuidade com o guia da versão instalada.
+- Ao reaproveitar uma sessão ou repetir um despacho, reconfirme agente, modelo e esforço efetivos antes de atribuir trabalho. Use o mecanismo nativo de arquivamento ou encerramento conforme o guia, a custódia e o [gate de encerramento](delivery.md#gate-de-encerramento).
 
 ## Evidência
 
