@@ -14,6 +14,8 @@ Integre quando a autorização vigente cobrir o merge, houver permissão efetiva
 
 Confirme no destino que o merge ocorreu, inclusive quando feito por terceiros, e que o conteúdo integrado corresponde ao revisado. Em squash ou rebase, confirme a equivalência das mudanças mesmo com SHAs diferentes. Confira as validações pós-merge aplicáveis.
 
-Antes de remover worktrees ou branches locais e remotas, confirme que a sessão foi encerrada com histórico preservado, a worktree está limpa e o trabalho está integrado ou seguramente recuperável. Confirme que os recursos foram liberados, que nenhuma dependência precisa deles e que há permissão para cada remoção. Retenha recursos em risco e use somente remoção segura, sem forçar.
+Antes de remover worktrees ou branches locais e remotas, confirme que a sessão foi encerrada com histórico preservado, a worktree está limpa, os recursos foram liberados, nenhuma dependência precisa deles e há permissão para cada remoção. Retenha recursos em risco e use somente remoção segura, sem forçar.
+
+Imediatamente antes de excluir uma branch, confira as pontas local e remota e confirme que os commits nelas estão integrados ou seguramente preservados. Condicione a exclusão ao SHA conferido quando houver suporte. Retenha a branch se alguma ponta mudar ou ficar incerta.
 
 Comunique o resultado, as validações relevantes e as pendências, incluindo quem precisa agir quando houver uma ação externa.

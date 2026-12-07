@@ -1,6 +1,6 @@
 # Workers
 
-Use o menor número de workers suficiente, com até três simultâneos, incluindo revisores. Isole as edições em worktrees e branches próprias. O worker confirma workspace, branch, base e instruções antes de editar, preserva trabalho existente e responde ao Guardian sem subdelegar nem fazer merge.
+Use o menor número de workers suficiente, com até três simultâneos, incluindo revisores. Todo worker atua em worktree isolada e confirma workspace, branch, base e instruções antes de começar, inclusive em revisão somente leitura. Quem edita usa branch própria. O worker preserva o trabalho existente e responde ao Guardian sem subdelegar nem fazer merge.
 
 Dê a cada worker um despacho conciso com objetivo, escopo, destino, base, entregável e validações pertinentes. Descubra as skills disponíveis no destino e leia as que forem relevantes sob demanda. Reaproveite sessões e contexto quando servirem ao novo despacho.
 
