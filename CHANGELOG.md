@@ -1,5 +1,11 @@
 # Changelog
 
+## 0.4.0-alpha.1
+
+- Simplifica a liderança técnica no workspace principal, da leitura do projeto à revisão, validação e entrega por PR.
+- Concentra as orientações em três referências sobre workers, entrega por PR e orquestração nativa do Orca.
+- Simplifica a confirmação de merge e o encerramento, preservando o histórico e os recursos necessários para retomar o trabalho.
+
 ## 0.3.0-alpha.1
 
 - Conduz a integração por PR conforme a autoridade efetiva do projeto, os requisitos vigentes e as evidências do HEAD e da base. Retoma entregas pendentes por evento ou sinal relevante e aplica o mesmo gate de encerramento a integrações externas.
