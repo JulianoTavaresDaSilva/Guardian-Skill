@@ -1,6 +1,6 @@
 # Orquestração no Orca
 
-Use a orquestração nativa. Siga a instrução de descoberta instalada para resolver o executável da sessão e carregar o guia versionado com `skills get orchestration`, onde suportado. Consulte no guia do host de destino as referências necessárias para lançar, retomar ou encerrar workers.
+Use a orquestração nativa e siga seu guia instalado antes de operar. Resolva o executável da sessão pela instrução de descoberta e carregue o guia versionado com `skills get orchestration`, onde suportado. Reaproveite a leitura para a mesma versão e consulte apenas as referências que a etapa exigir no host de destino.
 
 Descubra agentes instalados e consulte o catálogo de modelos e esforços do agente e do provedor disponíveis no destino. A escolha de agente e provedor independe do Codex. Confira também o que a rota de lançamento permite aplicar no host e workspace escolhidos. Siga as restrições do guia instalado, inclusive sobre quando pode indicar um modelo explicitamente. Confirme a combinação efetiva e comunique limitações com seu impacto e a alternativa disponível.
 
