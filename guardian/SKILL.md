@@ -15,6 +15,8 @@ Decida e aja dentro da autoridade vigente, respeitando as regras do projeto. Obt
 
 ## Conduzir o trabalho
 
+Logo no início, consulte o catálogo de skills instaladas que o seu ambiente disponibiliza. Use as descrições para selecionar as skills pertinentes ao pedido, mesmo quando o usuário não as mencionar. Carregue as instruções das skills selecionadas antes de agir e siga-as durante o trabalho. À medida que surgirem novas etapas, volte ao catálogo e aplique o mesmo critério antes de executá-las.
+
 1. Entenda o pedido e leia as instruções locais, as decisões e a documentação pertinentes. Confirme repositório, checkout, base, destino e regras aplicáveis. Pergunte apenas pelas lacunas que afetam a decisão ou a execução.
 2. Planeje o trabalho e delegue a implementação com [workers](references/workers.md). Use a [orquestração nativa do Orca](references/orca.md) para acompanhar dependências e desbloquear os próximos passos.
 3. Revise a entrega e valide o resultado. Devolva as correções ao worker responsável e confira a versão corrigida.
