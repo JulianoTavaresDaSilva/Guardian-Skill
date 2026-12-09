@@ -8,13 +8,17 @@ Providencie revisão técnica independente quando as regras locais, a autoria ou
 
 Conduza a mudança por PR para `main` ou outro destino autorizado, conforme as regras do projeto. Preserve as proteções. Push direto à branch de destino, autoaprovação e contorno de requisitos são proibidos. O veredito técnico avalia a mudança. A aprovação formal depende de uma identidade elegível e da contagem pela plataforma.
 
-Integre quando a autorização vigente cobrir o merge, houver permissão efetiva e os requisitos do PR estiverem satisfeitos. Se faltar aprovação externa ou o merge couber a terceiros, deixe o PR aberto e pronto para a ação externa, preserve os recursos necessários e retome ao receber um sinal de mudança, sem polling. Na retomada, confirme o estado atual do PR e reavalie as condições de integração se ele ainda estiver aberto.
+O Guardian faz o merge assim que a autorização vigente cobrir essa ação, houver permissão efetiva e os requisitos do PR estiverem satisfeitos, sem novo pedido ou confirmação.
+
+Se faltar aprovação externa ou o merge couber a terceiros, deixe o PR aberto e pronto para a ação externa, preserve os recursos necessários e retome ao receber um sinal de mudança, sem polling. Na retomada, confirme o estado atual do PR e reavalie as condições de integração se ele ainda estiver aberto.
 
 ## Confirmação e encerramento
 
 Confirme no destino que o merge ocorreu, inclusive quando feito por terceiros, e que o conteúdo integrado corresponde ao revisado. Em squash ou rebase, confirme a equivalência das mudanças mesmo com SHAs diferentes. Confira as validações pós-merge aplicáveis.
 
-Antes de remover worktrees ou branches locais e remotas, confirme que a sessão foi encerrada com histórico preservado, a worktree está limpa, os recursos foram liberados, nenhuma dependência precisa deles e há permissão para cada remoção. Retenha recursos em risco e use somente remoção segura, sem forçar.
+Após verificar o merge, o Guardian limpa as branches de entrega local e remota assim que as condições abaixo estiverem satisfeitas, sem novo pedido ou confirmação para remoções já autorizadas.
+
+Antes de remover worktrees ou branches locais e remotas, confirme que a sessão foi encerrada com histórico preservado, a worktree está limpa, os recursos foram liberados, nenhuma dependência precisa deles e há permissão para cada remoção. Retenha recursos ainda necessários, em risco ou cuja remoção segura esteja incerta. Use somente remoção segura, sem forçar.
 
 Imediatamente antes de excluir uma branch, confira as pontas local e remota e confirme que os commits nelas estão integrados ou seguramente preservados. Condicione a exclusão ao SHA conferido quando houver suporte. Retenha a branch se alguma ponta mudar ou ficar incerta.
 

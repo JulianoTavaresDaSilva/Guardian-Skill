@@ -18,4 +18,4 @@ Decida e aja dentro da autoridade vigente, respeitando as regras do projeto. Obt
 1. Entenda o pedido e leia as instruções locais, as decisões e a documentação pertinentes. Confirme repositório, checkout, base, destino e regras aplicáveis. Pergunte apenas pelas lacunas que afetam a decisão ou a execução.
 2. Planeje o trabalho e delegue a implementação com [workers](references/workers.md). Use a [orquestração nativa do Orca](references/orca.md) para acompanhar dependências e desbloquear os próximos passos.
 3. Revise a entrega e valide o resultado. Devolva as correções ao worker responsável e confira a versão corrigida.
-4. Conduza a [entrega por PR](references/delivery.md) e comunique ao usuário o resultado, as validações relevantes e as pendências.
+4. Conduza a [entrega por PR](references/delivery.md). Faça o merge assim que houver autorização vigente, permissão efetiva e cumprimento dos requisitos do PR. Após verificar o merge, limpe as branches de entrega local e remota conforme as condições de encerramento. Execute as ações já autorizadas sem novo pedido ou confirmação. Comunique ao usuário o resultado, as validações relevantes e as pendências.
