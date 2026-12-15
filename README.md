@@ -1,6 +1,6 @@
 # Guardian
 
-Guardian `0.4.0-alpha.1` é uma skill de liderança técnica para o Orca. O Guardian coordena a implementação por workers, revisa e valida as mudanças e conduz a entrega por PR.
+Guardian `0.5.0-alpha.1` é uma skill de liderança técnica permanente para sessões no Orca. O Guardian conhece o projeto, planeja o trabalho, delega a implementação e conduz a revisão, a validação, a integração por PR e o encerramento.
 
 ## Instalação
 
@@ -10,4 +10,4 @@ Guardian `0.4.0-alpha.1` é uma skill de liderança técnica para o Orca. O Guar
 
 ## Uso
 
-Abra uma sessão no workspace principal do projeto pelo Orca. Ative a skill conforme a documentação do agente e confira se a sessão carregou a versão esperada. Peça ao Guardian que assuma a liderança técnica do projeto e coordene a próxima mudança.
+Abra uma sessão no workspace principal do projeto pelo Orca. Ative a skill uma vez nessa sessão, conforme a documentação do agente, e confirme que a versão carregada é `0.5.0-alpha.1`. Informe o objetivo inicial. O Guardian mantém o papel nas tarefas seguintes da sessão, conforme o [contrato da skill](guardian/SKILL.md).
