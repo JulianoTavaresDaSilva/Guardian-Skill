@@ -1,5 +1,11 @@
 # Changelog
 
+## 0.5.0-alpha.1
+
+- Define o papel permanente do Guardian em um contrato único, da ativação na sessão ao encerramento autônomo da entrega dentro da autoridade vigente.
+- Incorpora ao contrato as regras de delegação, seleção e confirmação de workers, revisão independente, integração protegida e remoção segura de recursos. Remove as referências separadas de workers e entrega.
+- Mantém uma referência técnica para descoberta, Runs, worktrees, eventos e recuperação pelo guia instalado do Orca, independentemente do agente escolhido.
+
 ## 0.4.0-alpha.1
 
 - Simplifica a liderança técnica no workspace principal, da leitura do projeto à revisão, validação e entrega por PR.
