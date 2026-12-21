@@ -1,36 +1,44 @@
 # Changelog
 
+## 0.5.0-alpha.2
+
+- Makes the full workflow proportionate to complexity and risk, from planning and delegation to implementation, review, and validation.
+- Focuses the Guardian on guiding workers, resolving blockers, and integrating results. Keeps dispatches, reviews, and tool output focused and reuses valid context and evidence.
+- Limits new tests to project requirements or concrete regressions that lack coverage. Uses the simplest sufficient checks for low-risk changes.
+- Translates the skill and repository documentation into English. Uses English for dispatches and internal agent communication, including technical reports, while respecting the user's language and project conventions.
+
 ## 0.5.0-alpha.1
 
-- Define o papel permanente do Guardian em um contrato único, da ativação na sessão ao encerramento autônomo da entrega dentro da autoridade vigente.
-- Incorpora ao contrato as regras de delegação, seleção e confirmação de workers, revisão independente, integração protegida e remoção segura de recursos. Remove as referências separadas de workers e entrega.
-- Mantém uma referência técnica para descoberta, Runs, worktrees, eventos e recuperação pelo guia instalado do Orca, independentemente do agente escolhido.
+- Defines the Guardian's ongoing role in one set of instructions, from session activation through autonomous closeout within its authority.
+- Incorporates delegation, worker selection and confirmation, independent review, protected integration, and safe resource cleanup. Removes the separate worker and delivery references.
+- Keeps a technical reference for discovery, Runs, worktrees, events, and recovery through the installed Orca guide, regardless of agent.
+- Clarifies routine and independent review and raises the simultaneous worker limit to five, including reviewers.
 
 ## 0.4.0-alpha.1
 
-- Simplifica a liderança técnica no workspace principal, da leitura do projeto à revisão, validação e entrega por PR.
-- Concentra as orientações em três referências sobre workers, entrega por PR e orquestração nativa do Orca.
-- Simplifica a confirmação de merge e o encerramento, preservando o histórico e os recursos necessários para retomar o trabalho.
+- Simplifies technical leadership in the main workspace, from understanding the project to review, validation, and PR delivery.
+- Consolidates guidance into three references for workers, PR delivery, and native Orca orchestration.
+- Simplifies merge confirmation and closeout while preserving the history and resources needed to resume work.
 
 ## 0.3.0-alpha.1
 
-- Conduz a integração por PR conforme a autoridade efetiva do projeto, os requisitos vigentes e as evidências do HEAD e da base. Retoma entregas pendentes por evento ou sinal relevante e aplica o mesmo gate de encerramento a integrações externas.
-- Adota seleção de workers pelo catálogo efetivo do Orca, com classificação dinâmica de modelos e limites de esforço. A escolha de modelo e esforço do Guardian cabe ao usuário.
-- Documenta descoberta de skills, agentes e capacidades no Orca para o host e o agente de destino.
+- Drives PR integration according to project authority, current requirements, and evidence for the HEAD and base. Resumes pending deliveries after relevant events or signals and applies the same closeout requirements to external integrations.
+- Selects workers from Orca's effective catalog, with model tiers and effort limits. The user chooses the Guardian's model and effort.
+- Documents how to discover skills, agents, and capabilities for the Orca host and target agent.
 
 ## 0.2.0-alpha.1
 
-- Estabelece o Guardian como líder técnico da sessão, responsável por revisão, validação e integração. Workers implementam código. A manutenção de documentação segue as regras de autoria e revisão aplicáveis.
-- Simplifica o onboarding e a seleção de modelo, esforço e skills. Mantém a entrega por PR e o gate de encerramento e trata CI e testes automatizados conforme os requisitos do projeto.
+- Makes the Guardian the session's technical lead, responsible for review, validation, and integration. Workers implement code. Documentation maintenance follows the applicable authorship and review rules.
+- Simplifies onboarding and the selection of models, effort, and skills. Keeps PR delivery and closeout requirements, with CI and automated tests governed by project requirements.
 
 ## 0.1.0-alpha.3
 
-- Define quando liberar dependências técnicas, estabelece o gate de encerramento e orienta a conferência da origem da skill na sessão de destino.
+- Defines when to release technical dependencies, sets closeout requirements, and explains how to confirm skill origin in the target session.
 
 ## 0.1.0-alpha.2
 
-- Padrões para reaproveitar evidências, direcionar leituras e delegar conforme o benefício, com revisão independente e controle de integração.
+- Sets practices for reusing evidence, targeting reads, and delegating when beneficial, with independent review and integration controls.
 
 ## 0.1.0-alpha.1
 
-- Primeira versão preliminar integrada à `main`, com onboarding por projeto, worker implementador, Guardian revisor e integração por PR conforme a autorização local.
+- First prerelease integrated into `main`, with project onboarding, a worker for implementation, the Guardian as reviewer, and PR integration under local authorization.

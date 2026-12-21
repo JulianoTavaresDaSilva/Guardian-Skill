@@ -1,13 +1,13 @@
 # Guardian
 
-Guardian `0.5.0-alpha.1` é uma skill de liderança técnica permanente para sessões no Orca. O Guardian conhece o projeto, planeja o trabalho, delega a implementação e conduz a revisão, a validação, a integração por PR e o encerramento.
+Guardian `0.5.0-alpha.2` is a technical leadership skill for Orca sessions. It guides workers toward the simplest sufficient solution, coordinates their work, and leads proportionate review, validation, PR integration, and closeout.
 
-## Instalação
+## Installation
 
-1. Obtenha acesso ao repositório privado `JulianoTavaresDaSilva/Guardian-Skill` e clone a versão desejada com o Git autenticado no GitHub.
-2. Copie a pasta [guardian](guardian/) inteira, incluindo `SKILL.md` e `references/`, para o diretório de skills documentado pelo agente escolhido no ambiente da sessão.
-3. Confirme que a CLI do Orca e a skill nativa `orchestration` estão disponíveis. Use a instrução de descoberta instalada para carregar o guia nativo compatível com o ambiente. Veja como [usar a orquestração no Orca](guardian/references/orca.md).
+1. Get access to the private `JulianoTavaresDaSilva/Guardian-Skill` repository and clone the desired version using Git authenticated with GitHub.
+2. Copy the entire [guardian](guardian/) directory, including `SKILL.md` and `references/`, to the skills directory documented by your agent.
+3. Verify that the Orca CLI and the native `orchestration` skill are available. Use the installed discovery instructions to load the guide for your environment. See [Orca orchestration](guardian/references/orca.md).
 
-## Uso
+## Usage
 
-Abra uma sessão no workspace principal do projeto pelo Orca. Ative a skill uma vez nessa sessão, conforme a documentação do agente, e confirme que a versão carregada é `0.5.0-alpha.1`. Informe o objetivo inicial. O Guardian mantém o papel nas tarefas seguintes da sessão, conforme o [contrato da skill](guardian/SKILL.md).
+Open an Orca session in the project's main workspace. Activate the skill once as documented by your agent, verify that it loaded version `0.5.0-alpha.2`, and give the Guardian your initial objective. It keeps this role for subsequent tasks in the session. See the [skill instructions](guardian/SKILL.md).
