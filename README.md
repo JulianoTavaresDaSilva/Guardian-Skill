@@ -11,3 +11,30 @@ Guardian `0.5.0-alpha.2` is a technical leadership skill for Orca sessions. It g
 ## Usage
 
 Open an Orca session in the project's main workspace. Activate the skill once as documented by your agent, verify that it loaded version `0.5.0-alpha.2`, and give the Guardian your initial objective. It keeps this role for subsequent tasks in the session. See the [skill instructions](guardian/SKILL.md).
+
+## Quick Start
+
+Start a new agent session in Orca.
+
+### Step 1 — Activate Guardian
+
+```text
+Use the Guardian Skill and assume the Guardian role
+for this project.
+```
+
+Wait for Guardian to confirm its activation.
+
+### Step 2 — Authorize Worker Selection
+
+```text
+I authorize you to autonomously select worker providers,
+models, and reasoning efforts according to the Guardian
+Skill policies and the complexity of each task.
+```
+
+Then provide your project objective.
+
+This two-step activation improves the reliability of
+autonomous worker selection while respecting Orca
+and provider restrictions.
