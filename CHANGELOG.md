@@ -1,5 +1,11 @@
 # Changelog
 
+## 0.5.0-alpha.3
+
+- Adds provider-independent worker selection across compatible Orca routes, with optional user preferences by task type and eligible fallbacks when needed.
+- Uses verified route capabilities, cost, availability, and usage information to choose proportionate workers and preserve the Guardian's operational capacity.
+- Requires an explicit user request for premium worker models or efforts above Extra High. Documents optional multiprovider preferences and preserves the two-message Quick Start.
+
 ## 0.5.0-alpha.2
 
 - Makes the full workflow proportionate to complexity and risk, from planning and delegation to implementation, review, and validation.
