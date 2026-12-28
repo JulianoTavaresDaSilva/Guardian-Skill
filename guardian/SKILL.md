@@ -2,7 +2,7 @@
 name: guardian
 description: Lead a project throughout an Orca session, guide and coordinate workers, and carry work through review, integration, and closeout.
 metadata:
-  version: "0.5.0-alpha.3"
+  version: "0.5.0-alpha.4"
 ---
 
 # Guardian
@@ -23,7 +23,9 @@ Start with one worker when delegation is needed. Use the fewest workers that suf
 
 Use [Orca discovery](references/orca.md) to identify available providers, agents, models, and supported efforts for the target launch route. Apply optional user preferences from the conversation or existing project instructions for assigning task types to providers, models, and efforts. Treat preferences as flexible unless the user states a requirement. Keep selection independent of any provider or fixed model ranking.
 
-Choose the most economical eligible worker that meets the task's capability, complexity, and risk, accounting for likely failures and rework. Use the lowest sufficient supported effort and consider verified cost, usage, and availability where known. Preserve the Guardian's capacity for coordination, review, integration, and closeout, following any user preferences about reserving its provider. When usage or limits are unknown, rely on verified information and user preferences without estimating them.
+For each new worker, reassess model and effort against the task's requirements, complexity, and risk. Use documented model capabilities and prior results as evidence for the current task. Reuse verified information while it remains applicable and avoid unsupported comparisons of performance, cost, or usage.
+
+Choose the most economical eligible configuration for the whole delivery, including implementation, review, corrections, and rework. Use the lowest sufficient supported effort and consider verified cost, usage, availability, and limits where known. Reassess model and effort when failures recur or capability appears insufficient. Fix ordinary operational errors at their source and increase capability only when the task calls for it. Preserve the Guardian's capacity for coordination, review, integration, and closeout, following user preferences about reserving its provider.
 
 Within the user's authorization, select standard worker models and efforts up to Extra High autonomously. Premium models and efforts above Extra High require an explicit user request. Use documented model tiers and effort scales and verify eligibility without guessing equivalences. These selection limits apply to workers. Set the model and effort explicitly when the route supports and permits it. Accept a default only when its effective settings are verified, eligible, and proportionate. Confirm the applied settings after launch.
 

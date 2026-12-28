@@ -1,6 +1,6 @@
 # Guardian
 
-Guardian `0.5.0-alpha.3` is a technical leadership skill for Orca sessions. It guides workers toward the simplest sufficient solution, coordinates their work, and leads proportionate review, validation, PR integration, and closeout.
+Guardian `0.5.0-alpha.4` is a technical leadership skill for Orca sessions. It guides workers toward the simplest sufficient solution, coordinates their work, and leads proportionate review, validation, PR integration, and closeout.
 
 ## Installation
 
@@ -10,7 +10,7 @@ Guardian `0.5.0-alpha.3` is a technical leadership skill for Orca sessions. It g
 
 ## Usage
 
-Open an Orca session in the project's main workspace. Follow Quick Start and verify that the agent loaded version `0.5.0-alpha.3`. The agent keeps the Guardian role for subsequent tasks in the session. See the [skill instructions](guardian/SKILL.md).
+Open an Orca session in the project's main workspace. Follow Quick Start and verify that the agent loaded version `0.5.0-alpha.4`. The agent keeps the Guardian role for subsequent tasks in the session. See the [skill instructions](guardian/SKILL.md).
 
 ## Quick Start
 
@@ -33,11 +33,14 @@ models, and reasoning efforts according to the Guardian
 Skill policies and the complexity of each task.
 ```
 
-Then provide your project objective.
+If the installed Orca guide requires you to name models, use this alternative for Step 2. Replace the placeholders with exact model IDs from your Orca catalog.
 
-This two-step activation improves the reliability of
-autonomous worker selection while respecting Orca
-and provider restrictions.
+```text
+I authorize you to choose among these worker models: <model ID>, <model ID>.
+Choose reasoning efforts according to Guardian Skill policies and task needs.
+```
+
+The named set worked in the tested Orca setup. Follow the installed guide if your route requires a specific model choice. Premium models and efforts above Extra High still require an explicit request. Then provide your project objective.
 
 ### Optional Worker Preferences
 

@@ -1,5 +1,11 @@
 # Changelog
 
+## 0.5.0-alpha.4
+
+- Reassesses model and effort for each new worker using documented capabilities, verified session evidence, and the cost of implementation, review, corrections, and rework.
+- Documents a user-named set of worker models for Orca routes that permit selection from it and approval requirements for native worker commands, including `worker_done`.
+- Completed multiprovider testing with Codex and Antigravity covered implementation, review, corrections, merge, and worker closeout. Provider unavailability was simulated. Tasks canceled before completion are excluded from the completed results.
+
 ## 0.5.0-alpha.3
 
 - Adds provider-independent worker selection across compatible Orca routes, with optional user preferences by task type and eligible fallbacks when needed.
