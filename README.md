@@ -14,9 +14,9 @@ Open an Orca session in the project's main workspace. Follow Quick Start and ver
 
 ## Quick Start
 
-Start a new agent session in Orca.
-
 ### Step 1 — Activate Guardian
+
+Start a new agent session in Orca and activate Guardian:
 
 ```text
 Use the Guardian Skill and assume the Guardian role
@@ -25,30 +25,46 @@ for this project.
 
 Wait for Guardian to confirm its activation.
 
-### Step 2 — Authorize Worker Selection
+### Step 2 — Example Session Configuration
+
+Authorize worker selection and project operations according
+to your available models, providers, and preferences.
+
+Use the exact model IDs from your Orca catalog if required
+by the installed orchestration guide.
+
+The following is an example, not a mandatory configuration:
 
 ```text
 I authorize you to autonomously select worker providers,
-models, and reasoning efforts according to the Guardian
-Skill policies and the complexity of each task.
+reasoning efforts, and models from the following:
+
+- Gemini Hydrogen
+- Gemini Helium
+- Gemini Neon
+- Claude Sonnet 5.5
+- Claude Opus 5.5
+- GPT Luna
+- GPT Terra
+- GPT Sol
+
+Prefer Antigravity workers whenever technically appropriate
+and quota is available, preserving Codex capacity for Guardian
+operations. Codex workers remain available when justified.
+
+I authorize Guardian to publish task branches to the existing
+origin repository, create pull requests, merge them into main
+and perform safe resource cleanup, subject to all applicable
+repository and environment restrictions.
+
+These authorizations remain valid throughout this session.
 ```
 
-If the installed Orca guide requires you to name models, use this alternative for Step 2. Replace the placeholders with exact model IDs from your Orca catalog.
+Customize the model list, provider preferences, and repository
+authorizations according to your environment.
 
-```text
-I authorize you to choose among these worker models: <model ID>, <model ID>.
-Choose reasoning efforts according to Guardian Skill policies and task needs.
-```
+All Guardian Skill policies and applicable Orca and provider
+restrictions remain in effect.
 
-The named set worked in the tested Orca setup. Follow the installed guide if your route requires a specific model choice. Premium models and efforts above Extra High still require an explicit request. Then provide your project objective.
-
-### Optional Worker Preferences
-
-Share preferences with your project objective or use existing project instructions. You can specify preferred providers, models, or efforts by task type and ask Guardian to reserve capacity on its own provider. Guardian uses one or several providers according to what Orca can run in your environment and looks for eligible alternatives when a preference cannot be met.
-
-```text
-For this project, prefer Gemini for general implementation, including
-difficult tasks when it is suitable. Prefer Codex for critical worker
-tasks and preserve capacity on the Guardian's Codex provider for
-coordination, review, integration, and closeout.
-```
+After Guardian confirms the authorization, provide your
+project objective.
