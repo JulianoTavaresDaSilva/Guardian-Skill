@@ -1,5 +1,11 @@
 # Changelog
 
+## 0.5.0-alpha.5
+
+- Reuses verified session knowledge, limits reads and output to what is needed, checks command prerequisites, and batches compatible queries.
+- Includes acceptance criteria and relevant edge cases in initial dispatches and keeps reports and interim updates focused on delivery.
+- Reuses valid worker evidence, avoids equivalent validation runs, and repeats affected checks when code, base, environment, or requirements invalidate the evidence.
+
 ## 0.5.0-alpha.4
 
 - Reassesses model and effort for each new worker using documented capabilities, verified session evidence, and the cost of implementation, review, corrections, and rework.

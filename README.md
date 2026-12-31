@@ -1,6 +1,6 @@
 # Guardian
 
-Guardian `0.5.0-alpha.4` is a technical leadership skill for Orca sessions. It guides workers toward the simplest sufficient solution, coordinates their work, and leads proportionate review, validation, PR integration, and closeout.
+Guardian `0.5.0-alpha.5` is a technical leadership skill for Orca sessions. It guides workers toward the simplest sufficient solution, coordinates their work, and leads proportionate review, validation, PR integration, and closeout.
 
 ## Installation
 
@@ -10,7 +10,7 @@ Guardian `0.5.0-alpha.4` is a technical leadership skill for Orca sessions. It g
 
 ## Usage
 
-Open an Orca session in the project's main workspace. Follow Quick Start and verify that the agent loaded version `0.5.0-alpha.4`. The agent keeps the Guardian role for subsequent tasks in the session. See the [skill instructions](guardian/SKILL.md).
+Open an Orca session in the project's main workspace. Follow Quick Start and verify that the agent loaded version `0.5.0-alpha.5`. The agent keeps the Guardian role for subsequent tasks in the session. See the [skill instructions](guardian/SKILL.md).
 
 ## Quick Start
 
