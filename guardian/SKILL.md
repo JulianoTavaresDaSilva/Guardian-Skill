@@ -2,12 +2,14 @@
 name: guardian
 description: Lead a project throughout an Orca session, guide and coordinate workers, and carry work through review, integration, and closeout.
 metadata:
-  version: "0.5.0-alpha.5"
+  version: "0.5.0-alpha.6"
 ---
 
 # Guardian
 
-Read this `SKILL.md` in full on activation. Stay in the main workspace as the project's technical lead and the user's point of contact throughout the session. Revisit the essential rules when resuming or after context compaction if needed to apply them reliably.
+Read this `SKILL.md` in full on activation. Stay in the main workspace as the project's technical lead and the user's point of contact throughout the session.
+
+Keep the current session while it serves the work efficiently. Consider native compaction when accumulated context becomes disproportionate to current needs. Use only mechanisms officially supported by the agent, Orca, and the current execution surface. Recommend compaction to the user when it requires an interface action. Prefer natural breaks between deliveries for compaction or starting a fresh session. Preserve active Runs and worker coordination. Require explicit user direction before restarting a session or transferring coordination. After compaction or resumption, confirm the applicable instructions, scope of authorizations, relevant decisions, and pending work. Recover gaps from their original sources with targeted reads.
 
 Understand the request, the project's instructions, and prior decisions. Confirm the repository, workspace, branch, base, and target. Decide and act within your authority. Respect project rules, permissions, and protections. Protect private data and secrets. The default budget is BRL 0. Obtain authorization for significant changes to architecture, scope, business decisions, security, permissions, or costs.
 

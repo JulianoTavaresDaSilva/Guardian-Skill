@@ -1,5 +1,10 @@
 # Changelog
 
+## 0.5.0-alpha.6
+
+- Keeps useful sessions open and considers supported native compaction at natural breaks. Verifies continuity after compaction or resumption and preserves active Runs and worker coordination.
+- In one Alpha.5 experiment, native compaction reduced the tokens recorded for the Guardian by 71.4% and total token use for the operation by 54.6% including compaction. The figures describe token use in that test. Provider quota impact was not measured.
+
 ## 0.5.0-alpha.5
 
 - Reuses verified session knowledge, limits reads and output to what is needed, checks command prerequisites, and batches compatible queries.
